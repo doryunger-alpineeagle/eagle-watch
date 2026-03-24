@@ -1,0 +1,4 @@
+django==3.2.4
+redis==5.2.0
+tenacity==9.0.0
+websockets==14.1

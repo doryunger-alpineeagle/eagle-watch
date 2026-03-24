@@ -1,0 +1,309 @@
+.swarm-control-panel-row1-content {
+  @apply flex flex-col items-center w-full;
+  gap: calc(0.25em * var(--viewport-scale, 1));
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  padding: calc(0.2em * var(--viewport-scale, 1)) calc(0.2em * var(--viewport-scale, 1));
+  padding-bottom: calc(0.25em * var(--viewport-scale, 1));
+  justify-content: center;
+  box-sizing: border-box;
+  margin-bottom: 0.625rem;
+}
+
+.swarm-control-panel-swarm-icon {
+  width: 1.875em;
+  height: 1.875em;
+}
+
+.swarm-control-panel-swarm-name {
+  @apply text-textPrimary text-xs font-semibold;
+  line-height: 1.2;
+}
+
+.swarm-control-panel-status-bar {
+  width: 20%;
+  height: calc(0.28em * max(0.8, var(--viewport-scale, 1)));
+  border-radius: 0.25em;
+  flex-shrink: 0;
+  min-height: calc(0.25em * max(0.8, var(--viewport-scale, 1)));
+  margin-top: calc(0.3em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-agent-cell {
+  @apply flex flex-col items-center relative;
+  padding: calc(0.12em * var(--viewport-scale, 1));
+  padding-bottom: calc(0.25em * var(--viewport-scale, 1));
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+  justify-content: space-evenly;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.control-panel-single-row .swarm-control-panel-agent-cell {
+  gap: calc(0.4em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-agent-header {
+  @apply flex items-center justify-center;
+  gap: calc(0.2em * var(--viewport-scale, 1));
+  flex-shrink: 0;
+}
+
+.swarm-control-panel-agent-icon {
+  @apply flex items-center justify-center;
+  width: calc(2.6em * var(--viewport-scale, 1));
+  height: calc(1.8em * var(--viewport-scale, 1));
+  flex-shrink: 0;
+}
+
+.swarm-control-panel-agent-icon-img {
+  width: calc(1.8em * var(--viewport-scale, 1));
+  height: calc(1.4em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-agent-name {
+  @apply text-textPrimary font-semibold;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.swarm-control-panel-agent-alt-speed {
+  @apply text-textPrimary font-semibold;
+  display: flex;
+  gap: calc(1.2em * var(--viewport-scale, 1));
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: calc(0.08em * var(--viewport-scale, 1));
+  flex-shrink: 0;
+}
+
+.swarm-control-panel-agent-alt-speed-no-alerts {
+  font-size: 0.82rem;
+  padding-top: calc(0.3em * var(--viewport-scale, 1));
+  padding-bottom: calc(0.3em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-agent-alt-speed-no-alerts .swarm-control-panel-value {
+  font-size: 0.9em;
+}
+
+.swarm-control-panel-altitude-group,
+.swarm-control-panel-speed-group {
+  display: flex;
+  align-items: center;
+  gap: calc(0.3em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-label-container {
+  @apply flex flex-col;
+  line-height: 1.1;
+  gap: calc(0.15em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-label-top {
+  @apply text-textPrimary font-semibold;
+  line-height: 1.1;
+  font-size: 0.7rem;
+}
+
+.swarm-control-panel-label-bottom {
+  @apply text-textPrimary font-semibold;
+  line-height: 1.1;
+  font-size: 0.65rem;
+}
+
+.swarm-control-panel-value {
+  @apply text-textPrimary font-bold;
+  line-height: 1.2;
+  font-size: 0.78rem;
+}
+
+.swarm-control-panel-agent-status-bar {
+  width: 44%;
+  height: calc(0.3em * max(0.8, var(--viewport-scale, 1)));
+  border-radius: 0.25em;
+  flex-shrink: 0;
+  min-height: calc(0.25em * max(0.8, var(--viewport-scale, 1)));
+  margin-bottom: calc(1.0em * var(--viewport-scale, 1));
+  position: relative;
+  z-index: 1;
+}
+
+.swarm-control-panel-agent-alerts {
+  @apply flex items-center justify-center;
+  gap: calc(0.1em * var(--viewport-scale, 1));
+  flex-wrap: wrap;
+  min-height: calc(1.1em * max(0.9, var(--viewport-scale, 1)));
+  max-height: calc(1.6em * max(0.9, var(--viewport-scale, 1)));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.swarm-control-panel-agent-alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.swarm-control-panel-alert-icon {
+  filter: drop-shadow(0 0 0.125em rgba(0, 0, 0, 0.8));
+  width: 1.375rem;
+  height: 1.0625rem;
+  object-fit: contain;
+}
+
+.swarm-control-panel-alert-cross-battery {
+  @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-red-600 font-semibold;
+  line-height: 1;
+  font-size: 1em;
+}
+
+.swarm-control-panel-alert-cross-gps {
+  @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-red-600 font-semibold;
+  line-height: 1;
+  font-size: 1em;
+}
+
+.swarm-control-panel-alert-cross-signal {
+  @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-red-600 font-semibold;
+  line-height: 1;
+  font-size: 1em;
+}
+
+.swarm-control-panel-alert-cross-default {
+  @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-red-600 font-semibold;
+  line-height: 1;
+  font-size: 1em;
+}
+
+.swarm-control-panel-agent-cell-expanded {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(0.12em * var(--viewport-scale, 1));
+  padding-bottom: calc(0.25em * var(--viewport-scale, 1));
+  box-sizing: border-box;
+  max-height: 100%;
+  flex-shrink: 0;
+  justify-content: flex-start;
+}
+
+.control-panel.expanded .control-panel-single-row .swarm-control-panel-agent-cell-expanded {
+  padding: calc(0.2em * var(--viewport-scale, 1));
+  padding-bottom: calc(0.3em * var(--viewport-scale, 1));
+}
+
+.swarm-control-panel-agent-cell.swarm-control-panel-agent-cell-gradient,
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 0.25em !important;
+}
+
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient {
+  justify-content: flex-start !important;
+}
+
+.swarm-control-panel-agent-cell.swarm-control-panel-agent-cell-gradient::before,
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--error-color-light, rgba(255, 0, 0, 0.1)) 20%,
+    var(--error-color-medium, rgba(255, 0, 0, 0.3)) 40%,
+    var(--error-color-strong, rgba(255, 0, 0, 0.5)) 50%,
+    var(--error-color-medium, rgba(255, 0, 0, 0.3)) 60%,
+    var(--error-color-light, rgba(255, 0, 0, 0.1)) 80%,
+    transparent 100%
+  );
+  animation: gradientWave 1s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.swarm-control-panel-agent-cell.swarm-control-panel-agent-cell-gradient > *,
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes gradientWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.swarm-control-panel-agent-cell.swarm-control-panel-agent-cell-gradient.red,
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient.red {
+  --error-color-light: rgba(255, 0, 0, 0.05) !important;
+  --error-color-medium: rgba(255, 0, 0, 0.15) !important;
+  --error-color-strong: rgba(255, 0, 0, 0.25) !important;
+}
+
+.swarm-control-panel-agent-cell.swarm-control-panel-agent-cell-gradient.orange,
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient.orange {
+  --error-color-light: rgba(255, 165, 0, 0.05) !important;
+  --error-color-medium: rgba(255, 165, 0, 0.15) !important;
+  --error-color-strong: rgba(255, 165, 0, 0.25) !important;
+}
+
+.swarm-control-panel-agent-cell.swarm-control-panel-agent-cell-gradient.purple,
+.swarm-control-panel-agent-cell-expanded.swarm-control-panel-agent-cell-gradient.purple {
+  --error-color-light: rgba(147, 51, 234, 0.05) !important;
+  --error-color-medium: rgba(147, 51, 234, 0.15) !important;
+  --error-color-strong: rgba(147, 51, 234, 0.25) !important;
+}
+
+.swarm-control-panel-row1-expanded {
+  @apply flex w-full h-full;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.swarm-control-panel-row1-column1 {
+  width: 30%;
+  @apply flex items-center justify-center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.swarm-control-panel-row1-column1-full-width {
+  width: 100%;
+}
+
+.swarm-control-panel-row1-divider {
+  width: 0.0625em;
+  background-color: #6b7280;
+  flex-shrink: 0;
+}
+
+.swarm-control-panel-row1-column2 {
+  width: 70%;
+  @apply flex items-center justify-center;
+  min-height: 0;
+  overflow: hidden;
+}
+

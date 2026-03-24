@@ -1,0 +1,40 @@
+/* Base styles */
+@tailwind base;
+
+/* Component definitions */
+@tailwind components;
+@import './components.css';
+
+/* Utility classes */
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../public/fonts/Roboto/Roboto-Condensed-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Space';
+    src: url('../public/fonts/Space/space-mono.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.transition-max-height {
+    transition: max-height 0.5s ease-in-out;
+}
+
+.custom-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('../public/icons/arrow-icon-down.png');
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+}
+
+.hidden-dot {
+    visibility: hidden;
+}

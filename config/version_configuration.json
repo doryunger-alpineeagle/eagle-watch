@@ -1,0 +1,1425 @@
+{
+    "versions": {
+        "local": {
+            "modules": []
+        },
+        "local-prod": {
+            "modules": []
+        },
+        "vanaheim": {
+            "modules": [
+                "video_feeding",
+                "video_replay"
+            ]
+        },
+        "vanaheim-prod": {
+            "modules": [
+                "video_feeding"
+            ]
+        },
+        "ukraine": {
+            "modules": [
+                "video_feeding",
+                "video_replay"
+            ]
+        },
+        "ukraine-prod": {
+            "modules": [
+                "video_feeding"
+            ]
+        },
+        "eisenhut": {
+            "modules": [
+                "video_feeding"
+            ]
+        },
+        "bundeswehr": {
+            "modules": []
+        },
+        "bundeswehr-prod": {
+            "modules": []
+        },
+        "demointhebox": {
+            "modules": [
+                "video_feeding",
+                "video_replay"
+            ]
+        },
+        "demointhebox-prod": {
+            "modules": [
+                "video_feeding"
+            ]
+        }
+    },
+    "modules": {
+        "video_feeding": [
+            "video"
+        ],
+        "video_replay": [
+            "video_replay"
+        ],
+        "time_sync": [
+            "chrony"
+        ]
+    },
+    "conditional_modules": {
+        "time_sync": {
+            "description": "NTP time synchronization service for production environments",
+            "versions": [
+                "*-prod"
+            ]
+        }
+    },
+    "environment_variables": {
+        "ros": {
+            "description": "ROS-related variables",
+            "variables": {
+                "ROS_DOMAIN_ID": {
+                    "type": "string",
+                    "description": "ROS domain ID for network isolation",
+                    "services": [
+                        "agents_manager",
+                        "silvus_manager",
+                        "command_manager",
+                        "video_replay"
+                    ],
+                    "default": "0",
+                    "override_values": {
+                        "local": "${ROS_DOMAIN_ID}",
+                        "ukraine": "${ROS_DOMAIN_ID}",
+                        "vanaheim": "${ROS_DOMAIN_ID}",
+                        "eisenhut": "${ROS_DOMAIN_ID}",
+                        "bundeswehr": "${ROS_DOMAIN_ID}",
+                        "demointhebox": "${ROS_DOMAIN_ID}"
+                    }
+                },
+                "RMW_IMPLEMENTATION": {
+                    "type": "string",
+                    "description": "ROS middleware implementation",
+                    "services": [
+                        "agents_manager",
+                        "silvus_manager",
+                        "command_manager",
+                        "video_replay"
+                    ],
+                    "default": "rmw_fastrtps_cpp"
+                },
+                "ROS_DISCOVERY_SERVER": {
+                    "type": "string",
+                    "description": "ROS discovery server address",
+                    "versions": [
+                        "*-prod",
+                        "eisenhut"
+                    ],
+                    "services": [
+                        "agents_manager",
+                        "silvus_manager",
+                        "command_manager",
+                        "video_replay"
+                    ],
+                    "default": "",
+                    "override_values": {
+                        "vanaheim-prod": "192.168.1.31:11811",
+                        "ukraine-prod": "192.168.1.21:11811",
+                        "eisenhut": "192.168.1.11:11811",
+                        "bundeswehr-prod": "192.168.1.5:11811",
+                        "demointhebox-prod": "192.168.1.7:11811"
+                    }
+                },
+                "ROS_SUPER_CLIENT": {
+                    "type": "string",
+                    "description": "ROS super client ID",
+                    "versions": [
+                        "*-prod",
+                        "eisenhut"
+                    ],
+                    "services": [
+                        "agents_manager",
+                        "silvus_manager",
+                        "command_manager",
+                        "video_replay"
+                    ],
+                    "default": "1",
+                    "override_values": {
+                        "ukraine-prod": "0",
+                        "vanaheim-prod": "0",
+                        "eisenhut": "0",
+                        "bundeswehr-prod": "0",
+                        "demointhebox-prod": "0"
+                    }
+                },
+                "USE_SILVUS_DATA": {
+                    "type": "boolean",
+                    "description": "Toggle the status of Silvus manager",
+                    "services": [
+                        "silvus_manager",
+                        "gcs_fe"
+                    ],
+                    "default": true,
+                    "override_values": {
+                        "ukraine": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                }
+            }
+        },
+        "swarm": {
+            "description": "Swarm configuration",
+            "variables": {
+                "SWARM_AGENTS": {
+                    "type": "string",
+                    "description": "Comma-separated list of agent IDs",
+                    "services": [
+                        "agents_manager",
+                        "gcs_fe"
+                    ],
+                    "default": "uav1,uav2,uav3,uav4",
+                    "override_values": {
+                        "vanaheim": "uav100",
+                        "vanaheim-prod": "uav1",
+                        "ukraine": "uav1",
+                        "ukraine-prod": "uav7,uav8",
+                        "eisenhut": "uav4,uav6,uav100",
+                        "bundeswehr": "uav7,uav8",
+                        "bundeswehr-prod": "uav1,uav2,uav3,uav4",
+                        "demointhebox": "uav2",
+                        "demointhebox-prod": "uav2"
+                    }
+                },
+                "APPROACHING_SENTINEL": {
+                    "type": "string",
+                    "description": "Approaching sentinel agent ID",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": "uav1",
+                    "override_values": {
+                        "ukraine": "uav1",
+                        "ukraine-prod": "uav7",
+                        "eisenhut": "uav4",
+                        "demointhebox": "uav2",
+                        "demointhebox-prod": "uav2"
+                    }
+                },
+                "RADAR_PAYLOAD": {
+                    "type": "string",
+                    "description": "Radar payload",
+                    "services": [
+                        "agents_manager",
+                        "gcs_fe"
+                    ],
+                    "default": "uav100",
+                    "override_values": {
+                        "ukraine": "uav1",
+                        "ukraine-prod": "uav7",
+                        "eisenhut": "uav4",
+                        "vanaheim": "uav100",
+                        "vanaheim-prod": "uav1",
+                        "bundeswehr": "*",
+                        "bundeswehr-prod": "*",
+                        "demointhebox": "uav2",
+                        "demointhebox-prod": "uav2"
+                    }
+                },
+                "DEFAULT_RADAR_YAW_OFFSET": {
+                    "type": "number",
+                    "description": "Radar field of view offset for backend FOV envelope calculation",
+                    "services": [
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": "-120",
+                    "override_values": {
+                        "ukraine": "-90",
+                        "ukraine-prod": "-90",
+                        "eisenhut": "-45",
+                        "vanaheim": "0",
+                        "vanaheim-prod": "0",
+                        "bundeswehr": "-45",
+                        "bundeswehr-prod": "-45",
+                        "demointhebox": "-90",
+                        "demointhebox-prod": "-90"
+                    }
+                },
+                "DEFAULT_CAMERA_FOV_OFFSET": {
+                    "type": "number",
+                    "description": "Camera field of view offset for backend FOV envelope calculation",
+                    "services": [
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": "0",
+                    "override_values": {
+                        "ukraine": "-45",
+                        "ukraine-prod": "-45",
+                        "eisenhut": "-45",
+                        "vanaheim": "0",
+                        "vanaheim-prod": "0",
+                        "bundeswehr": "-45",
+                        "bundeswehr-prod": "-45",
+                        "demointhebox": "-45",
+                        "demointhebox-prod": "-45"
+                    }
+                }
+            }
+        },
+        "camera": {
+            "description": "Camera stream configuration",
+            "variables": {
+                "CAMERA_CONFIG": {
+                    "type": "object",
+                    "description": "Camera configuration object with drone and camera definitions",
+                    "services": [
+                        "video_replay",
+                        "video",
+                        "gcs_fe"
+                    ],
+                    "default": {
+                        "description": "Default camera configuration for 4 UAVs with single main camera each",
+                        "drones": [
+                            {
+                                "id": "uav1",
+                                "ip": "192.168.1.5",
+                                "cameras": [
+                                    {
+                                        "name": "main_cam",
+                                        "udpPort": 5601,
+                                        "heartbeatPort": 5001,
+                                        "tcpPort": 8001,
+                                        "httpPort": 9080
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "uav2",
+                                "ip": "192.168.1.7",
+                                "cameras": [
+                                    {
+                                        "name": "main_cam",
+                                        "udpPort": 5602,
+                                        "heartbeatPort": 5002,
+                                        "tcpPort": 8002,
+                                        "httpPort": 9081
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "uav3",
+                                "ip": "192.168.1.9",
+                                "cameras": [
+                                    {
+                                        "name": "main_cam",
+                                        "udpPort": 5603,
+                                        "heartbeatPort": 5003,
+                                        "tcpPort": 8003,
+                                        "httpPort": 9082
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "uav4",
+                                "ip": "192.168.1.11",
+                                "cameras": [
+                                    {
+                                        "name": "main_cam",
+                                        "udpPort": 5604,
+                                        "heartbeatPort": 5004,
+                                        "tcpPort": 8004,
+                                        "httpPort": 9083
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "override_values": {
+                        "ukraine": {
+                            "description": "Ukraine camera configuration for two sentinels with three camera streams each",
+                            "drones": [
+                                {
+                                    "id": "uav7",
+                                    "ip": "192.168.1.21",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "uav8",
+                                    "ip": "192.168.1.23",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5604,
+                                            "heartbeatPort": 5004,
+                                            "tcpPort": 8004,
+                                            "httpPort": 9083
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5605,
+                                            "heartbeatPort": 5005,
+                                            "tcpPort": 8005,
+                                            "httpPort": 9084
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5606,
+                                            "heartbeatPort": 5006,
+                                            "tcpPort": 8006,
+                                            "httpPort": 9085
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "ukraine-prod": {
+                            "description": "Ukraine production camera configuration for two sentinels with three camera streams each",
+                            "drones": [
+                                {
+                                    "id": "uav7",
+                                    "ip": "192.168.1.21",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "uav8",
+                                    "ip": "192.168.1.23",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5604,
+                                            "heartbeatPort": 5004,
+                                            "tcpPort": 8004,
+                                            "httpPort": 9083
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5605,
+                                            "heartbeatPort": 5005,
+                                            "tcpPort": 8005,
+                                            "httpPort": 9084
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5606,
+                                            "heartbeatPort": 5006,
+                                            "tcpPort": 8006,
+                                            "httpPort": 9085
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "eisenhut": {
+                            "description": "Eisenhut camera configuration for two sentinels with three camera streams each",
+                            "drones": [
+                                {
+                                    "id": "uav4",
+                                    "ip": "192.168.1.11",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "uav6",
+                                    "ip": "192.168.1.15",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5604,
+                                            "heartbeatPort": 5004,
+                                            "tcpPort": 8004,
+                                            "httpPort": 9083
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5605,
+                                            "heartbeatPort": 5005,
+                                            "tcpPort": 8005,
+                                            "httpPort": 9084
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5606,
+                                            "heartbeatPort": 5006,
+                                            "tcpPort": 8006,
+                                            "httpPort": 9085
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "uav100",
+                                    "ip": "192.168.1.100",
+                                    "cameras": [
+                                        {
+                                            "name": "flir_cam_0",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "pose_projector_it",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "vanaheim": {
+                            "description": "Vanaheim camera configuration",
+                            "drones": [
+                                {
+                                    "id": "uav100",
+                                    "ip": "192.168.1.1",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "vanaheim-prod": {
+                            "description": "Vanaheim production camera configuration",
+                            "drones": [
+                                {
+                                    "id": "uav1",
+                                    "ip": "192.168.1.31",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "demointhebox": {
+                            "description": "Demo in the box camera configuration for uav2 with three camera streams",
+                            "drones": [
+                                {
+                                    "id": "uav2",
+                                    "ip": "192.168.1.7",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "demointhebox-prod": {
+                            "description": "Demo in the box production camera configuration for uav2 with three camera streams",
+                            "drones": [
+                                {
+                                    "id": "uav2",
+                                    "ip": "192.168.1.7",
+                                    "cameras": [
+                                        {
+                                            "name": "gd_cam_stabilized",
+                                            "udpPort": 5601,
+                                            "heartbeatPort": 5001,
+                                            "tcpPort": 8001,
+                                            "httpPort": 9080
+                                        },
+                                        {
+                                            "name": "gd_cam",
+                                            "udpPort": 5602,
+                                            "heartbeatPort": 5002,
+                                            "tcpPort": 8002,
+                                            "httpPort": 9081
+                                        },
+                                        {
+                                            "name": "atr_cam",
+                                            "udpPort": 5603,
+                                            "heartbeatPort": 5003,
+                                            "tcpPort": 8003,
+                                            "httpPort": 9082
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "features": {
+            "description": "Features flags",
+            "variables": {
+                "MAP_MARKERS": {
+                    "description": "Enable map markers",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                },
+                "RADAR_BEAMS": {
+                    "description": "Enable radar beams",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                },
+                "MAP_BUTTONS": {
+                    "description": "Enable map buttons",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                },
+                "TIME_TRACKING": {
+                    "description": "Enable time tracking",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                },
+                "COLLISION_DETECTION": {
+                    "description": "Enable collision detection",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "EAGLE_PILOT_INTEGRATION": {
+                    "description": "Enable eagle pilot integration",
+                    "services": [
+                        "gcs_fe",
+                        "agents_manager",
+                        "gcs_be"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "bundeswehr": true,
+                        "bundeswehr-prod": true
+                    }
+                },
+                "TARGET_BUBBLE": {
+                    "description": "Enable target bubble",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                },
+                "HOT_KEYS": {
+                    "description": "Enable hot keys",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true,
+                        "demointhebox": true,
+                        "demointhebox-prod": true
+                    }
+                },
+                "ALLOW_COMMANDS": {
+                    "description": "Enable sending commands to agents",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "DETECTION_CLUSTER_POPUP": {
+                    "description": "Enable detection cluster popup for overlapping detections",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                }
+            }
+        },
+        "mode": {
+            "description": "System mode configuration",
+            "variables": {
+                "IS_SIM": {
+                    "type": "boolean",
+                    "description": "Whether running in simulation mode",
+                    "services": [
+                        "agents_manager",
+                        "gcs_fe",
+                        "gcs_be"
+                    ],
+                    "default": false
+                },
+                "IS_DEMO_MODE": {
+                    "type": "boolean",
+                    "description": "Whether running in demo mode",
+                    "services": [
+                        "agents_manager",
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "IS_MISSION_MODE": {
+                    "type": "boolean",
+                    "description": "Define if the operation mode should follow mission logic",
+                    "services": [
+                        "agents_manager",
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "EXTERNAL_STATUS_REPORT_RATE_HZ": {
+                    "type": "number",
+                    "description": "External status report rate in times per second (Hz). Only forward when > 0. Default 0 disables.",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": 0
+                },
+                "EXTERNAL_DETECTION_BROADCAST_RATE_HZ": {
+                    "type": "number",
+                    "description": "External detection broadcast max rate in times per second (Hz). Default 0 means no max rate (no throttling); values > 0 throttle to the configured rate.",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": 0
+                },
+                "SHOULD_USE_RADAR_BEAMS_DATA": {
+                    "type": "boolean",
+                    "description": "Define if the system should use radar beams data",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "ukraine": true,
+                        "ukraine-prod": true,
+                        "vanaheim": true,
+                        "vanaheim-prod": true
+                    }
+                },
+                "USE_VISNAV": {
+                    "type": "boolean",
+                    "description": "Enable visual navigation data (visnav position and status)",
+                    "services": [
+                        "gcs_be"
+                    ],
+                    "default": false
+                },
+                "USER": {
+                    "type": "string",
+                    "description": "Current system username for topic prefixing",
+                    "services": [
+                        "video",
+                        "gcs_fe"
+                    ],
+                    "default": "${USER}"
+                },
+                "IS_TEST_MODE": {
+                    "type": "boolean",
+                    "description": "Define if the system should run in test mode",
+                    "services": [
+                        "agents_manager",
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "bundeswehr": true
+                    }
+                },
+                "IS_SWARM_MODE": {
+                    "type": "boolean",
+                    "description": "Define if the system should operate in swarm mode",
+                    "services": [
+                        "agents_manager",
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": false,
+                    "override_values": {
+                        "bundeswehr": true,
+                        "bundeswehr-prod": true
+                    }
+                },
+                "COMMAND_MANAGER_MODE": {
+                    "type": "string",
+                    "description": "Command Manager mode: shadow (publish to ROS topic), disabled (no publishing)",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": "disabled"
+                },
+                "RADAR_MSG_FORMAT": {
+                    "type": "string",
+                    "description": "Radar tracker message format: 'adsb' (ADSBVehicle on radar_tracker/adsb/send) or 'detection' (icn_msgs/Detection on radar_tracker/detection)",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": "adsb"
+                },
+                "HEARTBEAT_STALE_THRESHOLD": {
+                    "type": "number",
+                    "description": "Heartbeat stale threshold for ROS2 node health monitoring",
+                    "services": [
+                        "agents_manager"
+                    ],
+                    "default": 300
+                },
+                "DETECTION_STALE_THRESHOLD_MS": {
+                    "type": "number",
+                    "description": "Detection staleness threshold in milliseconds - detections older than this are marked as potentially stale",
+                    "services": [
+                        "gcs_be"
+                    ],
+                    "default": 300
+                },
+                "DETECTION_CLEANUP_THRESHOLD_MS": {
+                    "type": "number",
+                    "description": "Detection cleanup threshold in milliseconds - detections older than this are removed from Redis",
+                    "services": [
+                        "gcs_be"
+                    ],
+                    "default": 10000
+                }
+            }
+        },
+        "redis": {
+            "description": "Redis configuration",
+            "variables": {
+                "REDIS_HOST": {
+                    "type": "string",
+                    "description": "Redis host address",
+                    "services": [
+                        "agents_manager",
+                        "silvus_manager",
+                        "command_manager",
+                        "gcs_be"
+                    ],
+                    "default": "localhost"
+                },
+                "REDIS_PORT": {
+                    "type": "string",
+                    "description": "Redis port",
+                    "services": [
+                        "agents_manager",
+                        "silvus_manager",
+                        "command_manager",
+                        "gcs_be"
+                    ],
+                    "default": "6379"
+                }
+            }
+        },
+        "offline_map": {
+            "description": "Map configuration",
+            "variables": {
+                "USE_OFFLINE_MAP": {
+                    "type": "boolean",
+                    "description": "Whether to use offline map",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true,
+                    "override_values": {}
+                },
+                "MBTILES_DIR": {
+                    "type": "string",
+                    "description": "Container path for mbtiles",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "/app/mbtiles"
+                },
+                "LOCAL_MBTILES_DIR": {
+                    "type": "string",
+                    "description": "Host path for mbtiles",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "",
+                    "override_values": {
+                        "ukraine": "/home/${USER}/mbtiles",
+                        "ukraine-prod": "/home/${USER}/mbtiles",
+                        "eisenhut": "/home/${USER}/mbtiles",
+                        "vanaheim": "/home/${USER}/mbtiles",
+                        "vanaheim-prod": "/home/${USER}/mbtiles",
+                        "bundeswehr": "/home/${USER}/mbtiles",
+                        "bundeswehr-prod": "/home/${USER}/mbtiles",
+                        "demointhebox": "/home/${USER}/mbtiles",
+                        "demointhebox-prod": "/home/${USER}/mbtiles"
+                    }
+                },
+                "OFFLINE_MAX_ZOOM": {
+                    "type": "string",
+                    "description": "Maximum zoom level for offline maps",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "14"
+                },
+                "REACT_APP_USE_OFFLINE_MAP": {
+                    "type": "boolean",
+                    "description": "Toggle the use of the offline maps on the UI (not the server)",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "USE_OFFLINE_MAP"
+                }
+            }
+        },
+        "react": {
+            "description": "Frontend configuration",
+            "variables": {
+                "REACT_APP_IS_SIM": {
+                    "type": "string",
+                    "reference": "IS_SIM",
+                    "description": "Frontend simulation mode flag",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_IS_DEMO_MODE": {
+                    "type": "string",
+                    "reference": "IS_DEMO_MODE",
+                    "description": "Frontend demo mode flag",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_SWARM_AGENTS": {
+                    "type": "string",
+                    "reference": "SWARM_AGENTS",
+                    "description": "Frontend swarm agents list",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_MAX_ZOOM": {
+                    "type": "string",
+                    "reference": "OFFLINE_MAX_ZOOM",
+                    "description": "Maximum zoom level for frontend",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_ANIMATION_FRAME_RATE": {
+                    "type": "number",
+                    "description": "Animation frame rate",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "10",
+                    "override_values": {
+                        "ukraine": "30",
+                        "ukraine-prod": "30",
+                        "eisenhut": "30",
+                        "vanaheim": "10",
+                        "vanaheim-prod": "10",
+                        "bundeswehr": "30",
+                        "bundeswehr-prod": "30",
+                        "demointhebox": "30",
+                        "demointhebox-prod": "30"
+                    }
+                },
+                "REACT_APP_RADAR_FOV_ANGLE": {
+                    "type": "number",
+                    "description": "Radar field of view angle",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "20",
+                    "override_values": {
+                        "ukraine": "25",
+                        "ukraine-prod": "25",
+                        "eisenhut": "25",
+                        "vanaheim": "25",
+                        "vanaheim-prod": "25",
+                        "bundeswehr": "25",
+                        "bundeswehr-prod": "25",
+                        "demointhebox": "25",
+                        "demointhebox-prod": "25"
+                    }
+                },
+                "REACT_APP_CAMERA_FOV_ANGLE": {
+                    "type": "number",
+                    "description": "Camera field of view angle",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "30",
+                    "override_values": {
+                        "ukraine": "0",
+                        "ukraine-prod": "0",
+                        "eisenhut": "22",
+                        "vanaheim": "0",
+                        "vanaheim-prod": "0",
+                        "bundeswehr": "0",
+                        "bundeswehr-prod": "0",
+                        "demointhebox": "0",
+                        "demointhebox-prod": "0"
+                    }
+                },
+                "REACT_APP_DETECTION_RING_RADIUS": {
+                    "type": "number",
+                    "description": "Detection ring radius",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "150"
+                },
+                "REACT_APP_MAX_RADAR_DISTANCE": {
+                    "type": "number",
+                    "description": "Maximum radar detection distance",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "3000",
+                    "override_values": {
+                        "ukraine": "2500",
+                        "ukraine-prod": "2500",
+                        "eisenhut": "2500",
+                        "vanaheim": "3000",
+                        "vanaheim-prod": "3000",
+                        "demointhebox": "2500",
+                        "demointhebox-prod": "2500"
+                    }
+                },
+                "REACT_APP_MAX_CAMERA_DISTANCE": {
+                    "type": "number",
+                    "description": "Maximum camera detection distance",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "1500"
+                },
+                "REACT_APP_DEFAULT_CAMERA_FOV_OFFSET": {
+                    "type": "number",
+                    "description": "Camera field of view offset",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "DEFAULT_CAMERA_FOV_OFFSET"
+                },
+                "REACT_APP_DEFAULT_RADAR_YAW_OFFSET": {
+                    "type": "number",
+                    "description": "Radar field of view offset",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "DEFAULT_RADAR_YAW_OFFSET"
+                },
+                "REACT_APP_EAGLEGCS_MODULES": {
+                    "type": "string",
+                    "description": "EagleGCS modules",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "EAGLEGCS_MODULES"
+                },
+                "REACT_APP_DEFAULT_HOME_POSITION": {
+                    "type": "object",
+                    "description": "Default map home position (latitude, longitude, altitude)",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": {
+                        "latitude": 49.13518231686216,
+                        "longitude": 8.636520589481801,
+                        "altitude": 48.0
+                    }
+                },
+                "REACT_APP_AGENT_TYPE": {
+                    "type": "string",
+                    "description": "Agent type : UAV or MR",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "uav",
+                    "override_values": {
+                        "vanaheim": "mr",
+                        "vanaheim-prod": "mr",
+                        "ukraine": "uav",
+                        "ukraine-prod": "uav",
+                        "eisenhut": "uav",
+                        "local": "uav",
+                        "bundeswehr": "uav",
+                        "bundeswehr-prod": "uav",
+                        "demointhebox": "uav",
+                        "demointhebox-prod": "uav"
+                    }
+                },
+                "REACT_APP_IS_MISSION_MODE": {
+                    "description": "define if the UI should follow mission logic (planning mode)",
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "IS_MISSION_MODE"
+                },
+                "REACT_APP_USE_EXTERNAL_DETECTION_BUTTON": {
+                    "type": "boolean",
+                    "description": "Whether to use external detection button",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true,
+                    "override_values": {
+                        "bundeswehr": false,
+                        "bundeswehr-prod": false
+                    }
+                },
+                "REACT_APP_USER": {
+                    "type": "string",
+                    "description": "Current username for React frontend topic filtering",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "USER"
+                },
+                "REACT_APP_TIME_TRACKING": {
+                    "type": "boolean",
+                    "description": "Whether to show the tracking timer",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "TIME_TRACKING"
+                },
+                "REACT_APP_IS_TEST_MODE": {
+                    "type": "boolean",
+                    "description": "Define if the system should run in test mode",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "IS_TEST_MODE"
+                },
+                "REACT_APP_IS_SWARM_MODE": {
+                    "type": "boolean",
+                    "description": "Define if the frontend should operate in swarm mode",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "IS_SWARM_MODE"
+                },
+                "REACT_APP_MAP_MARKERS": {
+                    "type": "boolean",
+                    "description": "Enable map markers",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "MAP_MARKERS"
+                },
+                "REACT_APP_MAP_BUTTONS": {
+                    "type": "boolean",
+                    "description": "Enable map buttons",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "MAP_BUTTONS"
+                },
+                "REACT_APP_RADAR_BEAMS": {
+                    "type": "boolean",
+                    "description": "Enable radar beams",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "RADAR_BEAMS"
+                },
+                "REACT_APP_COLLISION_DETECTION": {
+                    "type": "boolean",
+                    "description": "Enable collision detection",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "COLLISION_DETECTION"
+                },
+                "REACT_APP_USE_SILVUS_DATA": {
+                    "type": "boolean",
+                    "description": "Enable silvus data",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "USE_SILVUS_DATA"
+                },
+                "REACT_APP_TARGET_BUBBLE": {
+                    "type": "boolean",
+                    "description": "Enable target bubble",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "TARGET_BUBBLE"
+                },
+                "REACT_APP_EAGLE_PILOT_INTEGRATION": {
+                    "type": "boolean",
+                    "description": "Enable autopilot feature for automatic drone orbit distribution",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "EAGLE_PILOT_INTEGRATION"
+                },
+                "REACT_APP_HOT_KEYS": {
+                    "type": "boolean",
+                    "description": "Enable hot keys",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "HOT_KEYS"
+                },
+                "REACT_APP_ALLOW_COMMANDS": {
+                    "type": "boolean",
+                    "description": "Enable sending commands to agents",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "ALLOW_COMMANDS"
+                },
+                "REACT_APP_DETECTION_CLUSTER_POPUP": {
+                    "type": "boolean",
+                    "description": "Enable detection cluster popup for overlapping detections",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "DETECTION_CLUSTER_POPUP"
+                },
+                "REACT_APP_RADAR_PAYLOAD": {
+                    "type": "string",
+                    "description": "Radar payload",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "RADAR_PAYLOAD"
+                },
+                "REACT_APP_APPROACHING_SENTINEL": {
+                    "type": "string",
+                    "description": "Approaching sentinel",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "APPROACHING_SENTINEL"
+                },
+                "REACT_APP_SILVUS_NODES": {
+                    "type": "string",
+                    "description": "Optional manual mapping of agent ID to Silvus node label (JSON object, e.g. {\"uav1\":\"SE1\",\"uav2\":\"SE2\"}). When unset or empty, default convention uav{n} -> SE{n} is used. Use this to override when nodes are swapped (e.g. {\"uav1\":\"SE2\",\"uav2\":\"SE1\"}).",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": ""
+                }
+            }
+        },
+        "video": {
+            "description": "Video configuration",
+            "variables": {
+                "USE_CONFIGURED_TOPICS_ONLY": {
+                    "type": "boolean",
+                    "description": "Disable auto-discovery and use only predefined topics from configuration (if true)",
+                    "services": [
+                        "video"
+                    ],
+                    "default": true
+                }
+            }
+        }
+    },
+    "volumes": {
+        "/dev/shm:/dev/shm": {
+            "description": "Shared memory mount",
+            "services": [
+                "agents_manager",
+                "video_replay"
+            ]
+        },
+        "/home/${USER}/ros2bags:/bags": {
+            "description": "Mount ros2bags directory",
+            "services": [
+                "agents_manager"
+            ]
+        },
+        "${LOCAL_MBTILES_DIR}:${MBTILES_DIR}": {
+            "description": "Mount mbtiles directory for offline maps",
+            "services": [
+                "gcs_fe"
+            ]
+        },
+        "./config/redis.conf:/usr/local/etc/redis/redis.conf": {
+            "description": "Redis configuration file",
+            "services": [
+                "redis"
+            ]
+        },
+        "video-logs:/var/log/streaming": {
+            "description": "Named volume for video service logs",
+            "services": [
+                "video"
+            ]
+        },
+        "video-pids:/var/run/streaming": {
+            "description": "Named volume for video service PIDs",
+            "services": [
+                "video"
+            ]
+        }
+    },
+    "commands": {
+        "redis": {
+            "command": [
+                "redis-server",
+                "/usr/local/etc/redis/redis.conf"
+            ]
+        }
+    }
+}

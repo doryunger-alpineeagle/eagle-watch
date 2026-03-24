@@ -1,0 +1,702 @@
+{
+	"agent-beams-icon": {
+		"x": 124,
+		"y": 24,
+		"width": 28,
+		"height": 28,
+		"pixelRatio": "1"
+	},
+	"agent-icon-add-pending": {
+		"x": 238,
+		"y": 0,
+		"width": 28,
+		"height": 17,
+		"pixelRatio": "1"
+	},
+	"agent-icon-button": {
+		"x": 419,
+		"y": 0,
+		"width": 18,
+		"height": 19,
+		"pixelRatio": "1"
+	},
+	"agent-icon-remove-pending": {
+		"x": 266,
+		"y": 0,
+		"width": 28,
+		"height": 17,
+		"pixelRatio": "1"
+	},
+	"agent-icon": {
+		"x": 294,
+		"y": 0,
+		"width": 28,
+		"height": 17,
+		"pixelRatio": "1"
+	},
+	"agent-mr-add-pending-icon": {
+		"x": 476,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"agent-mr-icon": {
+		"x": 496,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"agent-mr-offline-icon": {
+		"x": 516,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"agent-mr-remove-pending-icon": {
+		"x": 536,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"agent-offline-icon-button": {
+		"x": 437,
+		"y": 0,
+		"width": 18,
+		"height": 19,
+		"pixelRatio": "1"
+	},
+	"agent-offline-icon": {
+		"x": 322,
+		"y": 0,
+		"width": 28,
+		"height": 17,
+		"pixelRatio": "1"
+	},
+	"agent-path-icon": {
+		"x": 152,
+		"y": 24,
+		"width": 28,
+		"height": 28,
+		"pixelRatio": "1"
+	},
+	"agent-staus-icon": {
+		"x": 180,
+		"y": 24,
+		"width": 28,
+		"height": 28,
+		"pixelRatio": "1"
+	},
+	"alerts-icon": {
+		"x": 696,
+		"y": 0,
+		"width": 22,
+		"height": 22,
+		"pixelRatio": "1"
+	},
+	"approached-detection-icon": {
+		"x": 230,
+		"y": 105,
+		"width": 80,
+		"height": 81,
+		"pixelRatio": "1"
+	},
+	"approached-threats-icon": {
+		"x": 0,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"arrow-icon-down": {
+		"x": 14,
+		"y": 0,
+		"width": 14,
+		"height": 8,
+		"pixelRatio": "1"
+	},
+	"arrow-icon-up": {
+		"x": 28,
+		"y": 0,
+		"width": 14,
+		"height": 8,
+		"pixelRatio": "1"
+	},
+	"back-arrow": {
+		"x": 64,
+		"y": 0,
+		"width": 15,
+		"height": 13,
+		"pixelRatio": "1"
+	},
+	"battery-onequarter-icon": {
+		"x": 798,
+		"y": 0,
+		"width": 25,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"c-approached-detection-icon": {
+		"x": 666,
+		"y": 24,
+		"width": 32,
+		"height": 34,
+		"pixelRatio": "1"
+	},
+	"c-hostile-uav-icon": {
+		"x": 820,
+		"y": 24,
+		"width": 38,
+		"height": 37,
+		"pixelRatio": "1"
+	},
+	"c-hostile-uav-tint-icon": {
+		"x": 858,
+		"y": 24,
+		"width": 38,
+		"height": 37,
+		"pixelRatio": "1"
+	},
+	"c-scanning-detection-icon": {
+		"x": 371,
+		"y": 24,
+		"width": 33,
+		"height": 32,
+		"pixelRatio": "1"
+	},
+	"c-scanning-detection-tint-icon": {
+		"x": 404,
+		"y": 24,
+		"width": 33,
+		"height": 32,
+		"pixelRatio": "1"
+	},
+	"c-unknown-external-uav-icon": {
+		"x": 467,
+		"y": 24,
+		"width": 32,
+		"height": 33,
+		"pixelRatio": "1"
+	},
+	"c-unknown-external-uav-tint-icon": {
+		"x": 499,
+		"y": 24,
+		"width": 32,
+		"height": 33,
+		"pixelRatio": "1"
+	},
+	"c-unknown-uav-icon": {
+		"x": 750,
+		"y": 24,
+		"width": 35,
+		"height": 35,
+		"pixelRatio": "1"
+	},
+	"c-unknown-uav-tint-icon": {
+		"x": 785,
+		"y": 24,
+		"width": 35,
+		"height": 35,
+		"pixelRatio": "1"
+	},
+	"camera-icon-white": {
+		"x": 0,
+		"y": 579,
+		"width": 410,
+		"height": 410,
+		"pixelRatio": "1"
+	},
+	"cancel-mission-icon": {
+		"x": 400,
+		"y": 61,
+		"width": 166,
+		"height": 44,
+		"pixelRatio": "1"
+	},
+	"cell-comunication-icon": {
+		"x": 823,
+		"y": 0,
+		"width": 24,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"charging-battery-icon": {
+		"x": 194,
+		"y": 0,
+		"width": 23,
+		"height": 16,
+		"pixelRatio": "1"
+	},
+	"communication-icon": {
+		"x": 556,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"debug-mode-icon": {
+		"x": 437,
+		"y": 24,
+		"width": 30,
+		"height": 32,
+		"pixelRatio": "1"
+	},
+	"disabled-update-arrow": {
+		"x": 164,
+		"y": 0,
+		"width": 15,
+		"height": 15,
+		"pixelRatio": "1"
+	},
+	"disasbled-start-mission-icon": {
+		"x": 566,
+		"y": 61,
+		"width": 185,
+		"height": 44,
+		"pixelRatio": "1"
+	},
+	"eagle-pilot-icon": {
+		"x": 531,
+		"y": 24,
+		"width": 32,
+		"height": 33,
+		"pixelRatio": "1"
+	},
+	"eaglewatch-logo": {
+		"x": 256,
+		"y": 200,
+		"width": 600,
+		"height": 379,
+		"pixelRatio": "1"
+	},
+	"edit-mission-icon": {
+		"x": 350,
+		"y": 0,
+		"width": 17,
+		"height": 17,
+		"pixelRatio": "1"
+	},
+	"emergency-functions-icon": {
+		"x": 455,
+		"y": 0,
+		"width": 21,
+		"height": 19,
+		"pixelRatio": "1"
+	},
+	"empty-battery-icon": {
+		"x": 847,
+		"y": 0,
+		"width": 25,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"enabled-update-arrow": {
+		"x": 179,
+		"y": 0,
+		"width": 15,
+		"height": 15,
+		"pixelRatio": "1"
+	},
+	"end-mission-icon": {
+		"x": 42,
+		"y": 0,
+		"width": 11,
+		"height": 11,
+		"pixelRatio": "1"
+	},
+	"favicon": {
+		"x": 321,
+		"y": 24,
+		"width": 50,
+		"height": 31,
+		"pixelRatio": "1"
+	},
+	"full-battery-icon": {
+		"x": 79,
+		"y": 0,
+		"width": 23,
+		"height": 13,
+		"pixelRatio": "1"
+	},
+	"full-screen-icon": {
+		"x": 410,
+		"y": 579,
+		"width": 517,
+		"height": 507,
+		"pixelRatio": "1"
+	},
+	"gps-critical-icon": {
+		"x": 576,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"gps-degraded-icon": {
+		"x": 596,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"gps-operational-icon": {
+		"x": 616,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"gps-satellite-icon-alt": {
+		"x": 872,
+		"y": 0,
+		"width": 24,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"gps-satellite-icon": {
+		"x": 896,
+		"y": 0,
+		"width": 24,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"gps-status-icon": {
+		"x": 636,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"gps-unknown-icon": {
+		"x": 656,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"green-x-icon": {
+		"x": 53,
+		"y": 0,
+		"width": 11,
+		"height": 11,
+		"pixelRatio": "1"
+	},
+	"half-full-battery-icon": {
+		"x": 102,
+		"y": 0,
+		"width": 23,
+		"height": 13,
+		"pixelRatio": "1"
+	},
+	"home-position-icon": {
+		"x": 676,
+		"y": 0,
+		"width": 20,
+		"height": 20,
+		"pixelRatio": "1"
+	},
+	"hostile-threats-icon": {
+		"x": 185,
+		"y": 105,
+		"width": 45,
+		"height": 45,
+		"pixelRatio": "1"
+	},
+	"hostile-uav-icon": {
+		"x": 730,
+		"y": 105,
+		"width": 96,
+		"height": 95,
+		"pixelRatio": "1"
+	},
+	"interceptor-icon": {
+		"x": 217,
+		"y": 0,
+		"width": 21,
+		"height": 16,
+		"pixelRatio": "1"
+	},
+	"layers-map-controller": {
+		"x": 367,
+		"y": 0,
+		"width": 18,
+		"height": 17,
+		"pixelRatio": "1"
+	},
+	"mission-information-icon": {
+		"x": 97,
+		"y": 24,
+		"width": 27,
+		"height": 27,
+		"pixelRatio": "1"
+	},
+	"mission-layers-icon": {
+		"x": 208,
+		"y": 24,
+		"width": 27,
+		"height": 28,
+		"pixelRatio": "1"
+	},
+	"mission-objectives-icon": {
+		"x": 385,
+		"y": 0,
+		"width": 16,
+		"height": 18,
+		"pixelRatio": "1"
+	},
+	"mr-alerts-icon": {
+		"x": 563,
+		"y": 24,
+		"width": 35,
+		"height": 33,
+		"pixelRatio": "1"
+	},
+	"mr-icon": {
+		"x": 718,
+		"y": 0,
+		"width": 23,
+		"height": 23,
+		"pixelRatio": "1"
+	},
+	"na_battery_data": {
+		"x": 0,
+		"y": 24,
+		"width": 25,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"orbit-center-icon": {
+		"x": 698,
+		"y": 24,
+		"width": 26,
+		"height": 34,
+		"pixelRatio": "1"
+	},
+	"power-icon": {
+		"x": 0,
+		"y": 1086,
+		"width": 600,
+		"height": 600,
+		"pixelRatio": "1"
+	},
+	"scanner-display-icon": {
+		"x": 598,
+		"y": 24,
+		"width": 33,
+		"height": 33,
+		"pixelRatio": "1"
+	},
+	"scanning-detection-icon": {
+		"x": 394,
+		"y": 105,
+		"width": 84,
+		"height": 84,
+		"pixelRatio": "1"
+	},
+	"selected-detection-icon": {
+		"x": 478,
+		"y": 105,
+		"width": 84,
+		"height": 84,
+		"pixelRatio": "1"
+	},
+	"sentinel-battery-state": {
+		"x": 235,
+		"y": 24,
+		"width": 28,
+		"height": 28,
+		"pixelRatio": "1"
+	},
+	"sentinel-layers-icon": {
+		"x": 263,
+		"y": 24,
+		"width": 28,
+		"height": 28,
+		"pixelRatio": "1"
+	},
+	"silvus-icon": {
+		"x": 724,
+		"y": 24,
+		"width": 26,
+		"height": 34,
+		"pixelRatio": "1"
+	},
+	"split-screen": {
+		"x": 25,
+		"y": 24,
+		"width": 24,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"start-mission-icon": {
+		"x": 0,
+		"y": 105,
+		"width": 185,
+		"height": 44,
+		"pixelRatio": "1"
+	},
+	"swarm-mix-icon": {
+		"x": 741,
+		"y": 0,
+		"width": 29,
+		"height": 23,
+		"pixelRatio": "1"
+	},
+	"swarm-mr-icon": {
+		"x": 631,
+		"y": 24,
+		"width": 35,
+		"height": 33,
+		"pixelRatio": "1"
+	},
+	"swarm-status-icon": {
+		"x": 49,
+		"y": 24,
+		"width": 24,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"swarm-vtol-icon": {
+		"x": 770,
+		"y": 0,
+		"width": 28,
+		"height": 23,
+		"pixelRatio": "1"
+	},
+	"threats-external-icon": {
+		"x": 40,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-external-tint-icon": {
+		"x": 80,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-icon": {
+		"x": 120,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-scanning-icon": {
+		"x": 160,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-scanning-tint-icon": {
+		"x": 200,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-selected-icon": {
+		"x": 240,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-selected-tint-icon": {
+		"x": 280,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-unknown-icon": {
+		"x": 320,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"threats-unknown-tint-icon": {
+		"x": 360,
+		"y": 61,
+		"width": 40,
+		"height": 40,
+		"pixelRatio": "1"
+	},
+	"undo-icon": {
+		"x": 401,
+		"y": 0,
+		"width": 18,
+		"height": 18,
+		"pixelRatio": "1"
+	},
+	"unknown-external-uav-icon": {
+		"x": 562,
+		"y": 105,
+		"width": 84,
+		"height": 84,
+		"pixelRatio": "1"
+	},
+	"unknown-uav-icon": {
+		"x": 310,
+		"y": 105,
+		"width": 84,
+		"height": 83,
+		"pixelRatio": "1"
+	},
+	"unknown-uav-icon_": {
+		"x": 646,
+		"y": 105,
+		"width": 84,
+		"height": 84,
+		"pixelRatio": "1"
+	},
+	"video-stream-camera": {
+		"x": 0,
+		"y": 200,
+		"width": 256,
+		"height": 256,
+		"pixelRatio": "1"
+	},
+	"visnav-icon": {
+		"x": 73,
+		"y": 24,
+		"width": 24,
+		"height": 24,
+		"pixelRatio": "1"
+	},
+	"vtol-alerts-icon": {
+		"x": 291,
+		"y": 24,
+		"width": 30,
+		"height": 30,
+		"pixelRatio": "1"
+	},
+	"vtol-icon": {
+		"x": 139,
+		"y": 0,
+		"width": 25,
+		"height": 14,
+		"pixelRatio": "1"
+	},
+	"zoom-in-map-controller": {
+		"x": 125,
+		"y": 0,
+		"width": 14,
+		"height": 13,
+		"pixelRatio": "1"
+	},
+	"zoom-out-map-controller": {
+		"x": 0,
+		"y": 0,
+		"width": 14,
+		"height": 2,
+		"pixelRatio": "1"
+	}
+}

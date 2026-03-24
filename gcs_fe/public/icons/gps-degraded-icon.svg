@@ -1,0 +1,9 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simple yellow GPS target with dashed ring -->
+  <circle cx="10" cy="10" r="6" stroke="#F6A90D" stroke-width="2" stroke-dasharray="2,2" fill="none"/>
+  <circle cx="10" cy="10" r="2" fill="#F6A90D"/>
+  <line x1="10" y1="2" x2="10" y2="5" stroke="#F6A90D" stroke-width="2"/>
+  <line x1="10" y1="15" x2="10" y2="18" stroke="#F6A90D" stroke-width="2"/>
+  <line x1="2" y1="10" x2="5" y2="10" stroke="#F6A90D" stroke-width="2"/>
+  <line x1="15" y1="10" x2="18" y2="10" stroke="#F6A90D" stroke-width="2"/>
+</svg>

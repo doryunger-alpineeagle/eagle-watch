@@ -1,0 +1,42 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    curl \
+    ca-certificates \
+    redis-server \
+    supervisor \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY gcs_be/requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+COPY whl/gcs_shared_utils-*.whl /tmp/
+RUN pip3 install --no-cache-dir /tmp/gcs_shared_utils-*.whl && rm -f /tmp/gcs_shared_utils-*.whl
+
+COPY gcs_be/ .
+
+COPY gcs_fe/ /app/gcs_fe/
+RUN cd /app/gcs_fe && npm install
+
+RUN mkdir -p /var/log/supervisor /var/run
+
+COPY deploy/supervisord-eaglewatch.conf /etc/supervisor/conf.d/supervisord.conf
+
+ENV PYTHONPATH=/app
+ENV REDIS_HOST=127.0.0.1
+ENV REDIS_PORT=6379
+ENV REDIS_BIND_ADDRESS=127.0.0.1
+
+EXPOSE 3001 8765
+
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

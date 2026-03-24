@@ -1,0 +1,106 @@
+# Generated from version_configuration.json
+# Do not edit manually - run: python scripts/generate_sandbox_compose.py
+#
+# All config-driven environment variables are baked as concrete values.
+# Only deployment variables (images, ports, display) use ${VAR:-default}.
+
+services:
+  sandbox:
+    image: ${SANDBOX_IMAGE:-eaglegcs-sandbox:latest}
+    build:
+      context: ..
+      dockerfile: sandbox/Dockerfile
+    container_name: eaglegcs-sandbox
+    restart: unless-stopped
+    ports:
+    - ${FE_PORT:-3001}:3001
+    - ${GUI_WEB_PORT:-3002}:3002
+    - ${WS_PORT:-8765}:8765
+    - ${REDIS_PORT:-6379}:6379
+    environment:
+      REDIS_BIND_ADDRESS: 0.0.0.0
+      SCENARIO: ${SCENARIO:-capstone}
+      PLAYBACK_SPEED: '1.0'
+      LOOP: 'true'
+      TUTORIAL_MODE: ${TUTORIAL_MODE:-false}
+      REDIS_HOST: localhost
+      REDIS_PORT: '6379'
+      SCENARIO_HOME_POSITIONS: '{"basic_single_uav":{"latitude":48.3225,"longitude":11.94861,"altitude":0.0},"capstone":{"latitude":51.219252,"longitude":-2.154797,"altitude":0.0}}'
+      DEFAULT_RADAR_YAW_OFFSET: '-90'
+      DEFAULT_CAMERA_FOV_OFFSET: '-45'
+      EAGLE_PILOT_INTEGRATION: 'false'
+      USE_VISNAV: 'true'
+      IS_SIM: 'true'
+      IS_TEST_MODE: 'false'
+      IS_SWARM_MODE: 'false'
+      SWARM_AGENTS: uav1,uav2
+      RADAR_PAYLOAD: uav1
+      MAP_MARKERS: 'true'
+      RADAR_BEAMS: 'true'
+      MAP_BUTTONS: 'true'
+      TIME_TRACKING: 'true'
+      COLLISION_DETECTION: 'false'
+      TARGET_BUBBLE: 'true'
+      HOT_KEYS: 'true'
+      ALLOW_COMMANDS: 'false'
+      DETECTION_CLUSTER_POPUP: 'true'
+      IS_DEMO_MODE: 'false'
+      IS_MISSION_MODE: 'false'
+      REACT_APP_IS_SIM: 'true'
+      REACT_APP_IS_DEMO_MODE: 'false'
+      REACT_APP_SWARM_AGENTS: uav1,uav2
+      REACT_APP_ANIMATION_FRAME_RATE: '30'
+      REACT_APP_RADAR_FOV_ANGLE: '25'
+      REACT_APP_CAMERA_FOV_ANGLE: '30'
+      REACT_APP_DETECTION_RING_RADIUS: '150'
+      REACT_APP_MAX_RADAR_DISTANCE: '2000'
+      REACT_APP_MAX_CAMERA_DISTANCE: '1500'
+      REACT_APP_DEFAULT_CAMERA_FOV_OFFSET: '-45'
+      REACT_APP_DEFAULT_RADAR_YAW_OFFSET: '-90'
+      REACT_APP_AGENT_TYPE: uav
+      REACT_APP_IS_MISSION_MODE: 'false'
+      REACT_APP_USE_EXTERNAL_DETECTION_BUTTON: 'true'
+      REACT_APP_TIME_TRACKING: 'true'
+      REACT_APP_IS_TEST_MODE: 'false'
+      REACT_APP_IS_SWARM_MODE: 'false'
+      REACT_APP_MAP_MARKERS: 'true'
+      REACT_APP_MAP_BUTTONS: 'true'
+      REACT_APP_RADAR_BEAMS: 'true'
+      REACT_APP_COLLISION_DETECTION: 'false'
+      REACT_APP_USE_SILVUS_DATA: 'false'
+      REACT_APP_TARGET_BUBBLE: 'true'
+      REACT_APP_EAGLE_PILOT_INTEGRATION: 'false'
+      REACT_APP_HOT_KEYS: 'true'
+      REACT_APP_ALLOW_COMMANDS: 'false'
+      REACT_APP_DETECTION_CLUSTER_POPUP: 'true'
+      REACT_APP_USE_VISNAV: 'true'
+      REACT_APP_TUTORIAL_MODE: ${REACT_APP_TUTORIAL_MODE:-false}
+      REACT_APP_RADAR_PAYLOAD: uav1
+      REACT_APP_DEFAULT_HOME_POSITION: ${REACT_APP_DEFAULT_HOME_POSITION:-{"latitude":51.219252,"longitude":-2.154797,"altitude":102}}
+      USE_OFFLINE_MAP: 'true'
+      REACT_APP_USE_OFFLINE_MAP: 'true'
+      MBTILES_DIR: /app/mbtiles
+      REACT_APP_MBTILES_DIR: /app/mbtiles
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+    - ${SANDBOX_HOST_DIR:-.}/scenarios:/app/scenarios:ro
+    - ${SANDBOX_HOST_DIR:-.}/config:/app/config:ro
+    - /tmp/.X11-unix:/tmp/.X11-unix
+  sandbox_node:
+    profiles:
+      - ros-node
+    image: ${SANDBOX_NODE_IMAGE:-eaglegcs-sandbox-node:latest}
+    build:
+      context: ..
+      dockerfile: sandbox/Dockerfile.sandbox_node
+    container_name: eaglegcs-sandbox-node
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+    - sandbox
+    environment:
+      REDIS_HOST: localhost
+      REDIS_PORT: '6379'
+      AGENT_IDS: uav1
+      SHOULD_REPORT_EXTERNALY: 'true'
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-99}

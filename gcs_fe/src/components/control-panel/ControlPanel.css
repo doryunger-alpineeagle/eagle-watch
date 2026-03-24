@@ -1,0 +1,95 @@
+.control-panel {
+  @apply fixed left-1/2 transform -translate-x-1/2 z-[50] bg-toolbarBackground rounded-lg;
+  bottom: 2.2vh;
+  transition: width 300ms ease-in-out, height 300ms ease-in-out;
+  overflow: hidden;
+  --viewport-scale: calc(0.5 + 0.5 * (var(--viewport-height) / var(--reference-height)));
+  font-size: clamp(0.85rem, calc(1rem * var(--viewport-scale)), 1.15rem);
+  will-change: height, width;
+}
+
+.control-panel.collapsed {
+  height: var(--calculated-height-collapsed, 18vh);
+  line-height: 1;
+  width: var(--calculated-width, 10%);
+  min-width: 12.5rem;
+}
+
+.control-panel.expanded {
+  height: var(--calculated-height-expanded, 32vh);
+  width: var(--calculated-width, 20%);
+  min-width: 25rem;
+}
+
+.control-panel-toggle {
+  @apply relative left-1/2 transform -translate-x-1/2 cursor-pointer text-textPrimary bg-transparent border-none hover:opacity-70;
+  top: 0.25em;
+  padding: 0.25em;
+  transition: opacity 200ms ease-in-out;
+  z-index: 10;
+}
+
+.control-panel-grid {
+  @apply grid w-full h-full;
+  min-height: 0;
+}
+
+.control-panel.collapsed .control-panel-grid {
+  grid-template-rows: 32% 68%;
+}
+
+.control-panel.expanded .control-panel-grid {
+  grid-template-rows: 25% 70%;
+}
+
+.control-panel-single-row {
+  @apply grid w-full h-full;
+  padding-left: 0.125em;
+  padding-right: 0.125em;
+  padding-top: 0.125em;
+  padding-bottom: 0.125em;
+  grid-template-rows: 1fr;
+  align-items: stretch;
+}
+
+.control-panel-row1 {
+  @apply flex items-center justify-center;
+  grid-column: 1 / -1;
+  border-bottom: 0.0625em solid #6b7280;
+  margin: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.control-panel-row2 {
+  @apply flex gap-0;
+  grid-column: 1 / -1;
+  padding-left: 0.125em;
+  padding-right: 0.125em;
+  padding-top: 0.125em;
+  padding-bottom: 0.125em;
+  align-items: stretch;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.control-panel-cell {
+  @apply flex flex-1;
+  border-right: 0.0625em solid #6b7280;
+  align-self: stretch;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.control-panel-cell:last-child {
+  border-right: none;
+}
+
+.control-panel-placeholder {
+  @apply text-textPrimary text-sm;
+}
+

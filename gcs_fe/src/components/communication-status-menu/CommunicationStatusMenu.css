@@ -1,0 +1,54 @@
+.signal-strength-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 20px;
+  height: 60px;
+}
+
+.signal-cell {
+  width: 100%;
+  background-color: #1a1a1a;
+  border-radius: 2px;
+}
+
+.signal-cell-1 {
+  height: 20%;
+}
+
+.signal-cell-2 {
+  height: 40%;
+}
+
+.signal-cell-3 {
+  height: 60%;
+}
+
+.signal-cell-4 {
+  height: 80%;
+}
+
+.signal-cell-5 {
+  height: 100%;
+}
+
+/* Signal strength colors */
+.signal-weak {
+  background-color: #ff4d4d;
+}
+
+.signal-low {
+  background-color: #ffa64d;
+}
+
+.signal-medium {
+  background-color: #ffd966;
+}
+
+.signal-high {
+  background-color: #99cc33;
+}
+
+.signal-full {
+  background-color: #33cc33;
+} 

@@ -1,0 +1,59 @@
+.agent-tabbed-menu {
+  @apply flex flex-col w-full h-full;
+  min-height: 0;
+}
+
+.agent-tabbed-menu-header {
+  @apply flex items-center justify-center gap-2 py-2 border-b border-[#6b7280];
+}
+
+.agent-tabbed-menu-icon {
+  width: 1.5rem;
+  height: 1.25rem;
+}
+
+.agent-tabbed-menu-agent-name {
+  @apply text-textPrimary text-xs font-semibold;
+}
+
+.agent-tabbed-menu-tabs {
+  @apply flex w-full;
+  border-bottom: 0.0625rem solid #6b7280;
+}
+
+.agent-tabbed-menu-tab {
+  @apply flex-1 py-1.5 text-xs font-roboto font-semibold tracking-wide transition-colors duration-200;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-tabbed-menu-tab-active {
+  @apply text-textPrimary;
+  background: transparent;
+}
+
+.agent-tabbed-menu-tab-inactive {
+  @apply text-gray-400;
+  background: #374151;
+}
+
+.agent-tabbed-menu-tab-inactive:hover {
+  @apply text-textPrimary;
+}
+
+.agent-tabbed-menu-content-wrapper {
+  @apply flex-1 overflow-y-auto;
+  min-height: 0;
+  max-height: 100%;
+  padding-left: 4%;
+}
+
+.agent-tabbed-menu-content {
+  @apply w-full h-full p-2;
+}
+

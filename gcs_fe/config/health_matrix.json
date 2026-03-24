@@ -1,0 +1,326 @@
+{
+  "version": "1.0.0",
+  "categories": {
+    "gps": {
+      "description": "GPS-related error detection",
+      "dataPath": "gps_health",
+      "components": {
+        "satellites_visible": {
+          "field": "satellites_visible",
+          "type": "number",
+          "valueRanges": [
+            {
+              "min": null,
+              "max": 4,
+              "severity": "critical",
+              "alertType": "GPS_LOST",
+              "errorKey": "gpsSatellitesCritical",
+              "messageTemplate": "{agentId} GPS satellites critically low ({value})",
+              "threshold": 2
+            },
+            {
+              "min": 4,
+              "max": 10,
+              "severity": "warning",
+              "alertType": "GPS_WEAK",
+              "errorKey": "gpsSatellitesLow",
+              "messageTemplate": "{agentId} GPS satellites low ({value})",
+              "threshold": 3
+            }
+          ]
+        },
+        "fix_type": {
+          "field": "fix_type",
+          "type": "number",
+          "valueRanges": [
+            {
+              "min": null,
+              "max": 2,
+              "severity": "critical",
+              "alertType": "GPS_LOST",
+              "errorKey": "gpsNoFix",
+              "messageTemplate": "{agentId} GPS has no valid fix (fix_type: {value})",
+              "threshold": 2
+            },
+            {
+              "min": 2,
+              "max": 3,
+              "severity": "warning",
+              "alertType": "GPS_WEAK",
+              "errorKey": "gpsFixDegraded",
+              "messageTemplate": "{agentId} GPS fix degraded (2D only)",
+              "threshold": 3
+            }
+          ]
+        },
+        "data_available": {
+          "field": "gps_health",
+          "type": "exists",
+          "valueRanges": [
+            {
+              "exists": false,
+              "severity": "critical",
+              "alertType": "GPS_DATA_UNAVAILABLE",
+              "errorKey": "gpsDataUnavailable",
+              "messageTemplate": "{agentId} GPS data unavailable",
+              "threshold": 2
+            }
+          ]
+        },
+        "h_acc_mm": {
+          "field": "h_acc_mm",
+          "type": "number",
+          "valueRanges": [
+            {
+              "min": 2000,
+              "max": null,
+              "severity": "critical",
+              "alertType": "GPS_LOST",
+              "errorKey": "gpsAccuracyCritical",
+              "messageTemplate": "{agentId} GPS accuracy critically poor ({value}mm)",
+              "threshold": 2
+            },
+            {
+              "min": 1000,
+              "max": 2000,
+              "severity": "warning",
+              "alertType": "GPS_WEAK",
+              "errorKey": "gpsAccuracyDegraded",
+              "messageTemplate": "{agentId} GPS accuracy degraded ({value}mm)",
+              "threshold": 3
+            }
+          ]
+        },
+        "eph_cm": {
+          "field": "eph_cm",
+          "type": "number",
+          "valueRanges": [
+            {
+              "min": 300,
+              "max": null,
+              "severity": "critical",
+              "alertType": "GPS_LOST",
+              "errorKey": "gpsEphCritical",
+              "messageTemplate": "{agentId} GPS estimated position error critically high ({value}cm)",
+              "threshold": 2
+            },
+            {
+              "min": 150,
+              "max": 300,
+              "severity": "warning",
+              "alertType": "GPS_WEAK",
+              "errorKey": "gpsEphDegraded",
+              "messageTemplate": "{agentId} GPS estimated position error degraded ({value}cm)",
+              "threshold": 3
+            }
+          ]
+        }
+      }
+    },
+    "battery": {
+      "description": "Battery-related error detection",
+      "dataPath": "",
+      "components": {
+        "level": {
+          "field": "battery_level",
+          "fallbackField": "soc.percentage",
+          "fallbackMultiplier": 100,
+          "type": "number",
+          "valueRanges": [
+            {
+              "min": null,
+              "max": 30,
+              "severity": "critical",
+              "alertType": "CRITICAL_BATTERY",
+              "errorKey": "criticalBattery",
+              "messageTemplate": "{agentId} battery critical ({value}%)",
+              "threshold": 3
+            },
+            {
+              "min": 30,
+              "max": 60,
+              "severity": "warning",
+              "alertType": "LOW_BATTERY",
+              "errorKey": "lowBattery",
+              "messageTemplate": "{agentId} battery low ({value}%)",
+              "threshold": 5
+            }
+          ]
+        },
+        "data_available": {
+          "field": "battery_level",
+          "fallbackField": "soc.percentage",
+          "type": "exists",
+          "valueRanges": [
+            {
+              "exists": false,
+              "severity": "critical",
+              "alertType": "CRITICAL_BATTERY",
+              "errorKey": "batteryDataUnavailable",
+              "messageTemplate": "{agentId} battery data unavailable",
+              "threshold": 2
+            }
+          ]
+        }
+      }
+    },
+    "silvus": {
+      "description": "Silvus network-related error detection",
+      "dataPath": "",
+      "components": {
+        "signal_strength": {
+          "field": "signal_strength",
+          "type": "number",
+          "valueRanges": [
+            {
+              "min": null,
+              "max": 15,
+              "severity": "critical",
+              "alertType": "SIGNAL_CRITICAL",
+              "errorKey": "signalCritical",
+              "messageTemplate": "{agentId} signal critical ({value}%)",
+              "threshold": 3
+            },
+            {
+              "min": 15,
+              "max": 30,
+              "severity": "warning",
+              "alertType": "SIGNAL_WEAK",
+              "errorKey": "signalWeak",
+              "messageTemplate": "{agentId} signal weak ({value}%)",
+              "threshold": 5
+            }
+          ]
+        },
+        "data_available": {
+          "field": "silvus_nodes_data",
+          "type": "exists",
+          "valueRanges": [
+            {
+              "exists": false,
+              "severity": "critical",
+              "alertType": "SILVUS_DATA_UNAVAILABLE",
+              "errorKey": "silvusDataUnavailable",
+              "messageTemplate": "{agentId} Silvus network data unavailable",
+              "threshold": 2
+            }
+          ]
+        }
+      }
+    },
+    "connection": {
+      "description": "Connection-related error detection",
+      "dataPath": "",
+      "components": {
+        "status": {
+          "field": "isOnline",
+          "type": "boolean",
+          "valueRanges": [
+            {
+              "value": false,
+              "severity": "warning",
+              "alertType": "AGENT_OFFLINE",
+              "errorKey": "agentOffline",
+              "messageTemplate": "{agentId} offline",
+              "threshold": 2
+            }
+          ]
+        }
+      }
+    },
+    "swarm": {
+      "description": "Swarm-level error detection",
+      "dataPath": "",
+      "components": {
+        "agent_count": {
+          "field": "agents",
+          "type": "array",
+          "valueRanges": [
+            {
+              "value": [],
+              "severity": "info",
+              "alertType": "SWARM_NO_AGENTS",
+              "errorKey": "noAgents",
+              "messageTemplate": "No agents in swarm",
+              "threshold": 2
+            }
+          ]
+        },
+        "active_nodes": {
+          "field": "active_nodes",
+          "type": "array",
+          "valueRanges": [
+            {
+              "value": [],
+              "when": {
+                "field": "agents",
+                "length": {
+                  "gt": 0
+                }
+              },
+              "severity": "critical",
+              "alertType": "SWARM_ALL_OFFLINE",
+              "errorKey": "allOffline",
+              "messageTemplate": "All agents offline",
+              "threshold": 2
+            }
+          ]
+        }
+      }
+    },
+    "visnav": {
+      "description": "Visual navigation error detection",
+      "dataPath": "",
+      "components": {
+        "active": {
+          "field": "visnav_position",
+          "type": "exists",
+          "valueRanges": [
+            {
+              "exists": true,
+              "and": [
+                {
+                  "field": "visnav_position.lat",
+                  "operator": "neq",
+                  "value": 0
+                },
+                {
+                  "field": "visnav_position.lon",
+                  "operator": "neq",
+                  "value": 0
+                }
+              ],
+              "severity": "critical",
+              "alertType": "VISNAV_ACTIVE",
+              "errorKey": "visnavActive",
+              "messageTemplate": "{agentId} Visual Navigation Active",
+              "threshold": 1
+            }
+          ]
+        }
+      }
+    },
+    "monitoring": {
+      "description": "Monitoring-related error detection",
+      "dataPath": "monitoring.failures",
+      "components": {
+        "airspeed_control": {
+          "field": "airspeed_control",
+          "type": "exists",
+          "valueRanges": [
+            {
+              "exists": true,
+              "severity": "warning",
+              "alertType": "MONITORING_FAILURE",
+              "errorKey": "airspeed_control",
+              "messageTemplate": "{agentId} airspeed control disabled",
+              "threshold": 1,
+              "section": "commands"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+

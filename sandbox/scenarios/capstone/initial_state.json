@@ -1,0 +1,132 @@
+{
+  "keys": {
+    "active_nodes": ["uav1"],
+    "active_agents": ["uav1"],
+    "discoverable_agents": [],
+    "map_markers": []
+  },
+  "hashes": {
+    "swarm_data": {
+      "swarm1": {
+        "agents": ["uav1"],
+        "status": "active"
+      }
+    }
+  },
+  "silvus": {
+    "101": {
+      "node_label": "Ground Station",
+      "tof": 0.000001,
+      "age": 0.5,
+      "distance": 150.0,
+      "signal_strength": {
+        "channel_1": -45.0,
+        "channel_2": -50.0
+      },
+      "total_air_time": 23.5,
+      "timestamp": 1737525600
+    },
+    "102": {
+      "node_label": "UAV Relay",
+      "tof": 0.000002,
+      "age": 0.8,
+      "distance": 300.0,
+      "signal_strength": {
+        "channel_1": -50.0,
+        "channel_2": -55.0
+      },
+      "total_air_time": 15.2,
+      "timestamp": 1737525600
+    }
+  },
+  "agents": {
+    "uav1": {
+      "agent_status": {
+        "global_position": {
+          "latitude": 51.218552,
+          "longitude": -2.155607,
+          "altitude": 0.0,
+          "hgl": 100.0
+        },
+        "local_position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 100.0
+        },
+        "home_position": {
+          "latitude": 51.219252,
+          "longitude": -2.154797,
+          "altitude": 0.0
+        },
+        "state": {
+          "armed": true,
+          "mode": "AUTO.LOITER"
+        },
+        "gps_health": {
+          "fix_type": 3,
+          "satellites_visible": 14,
+          "eph_cm": 80,
+          "h_acc_mm": 400
+        },
+        "soc": {
+          "percentage": 0.85
+        },
+        "status": "loiter",
+        "mission_waypoints": [
+          {
+            "command": 22,
+            "x_lat": 51.218552,
+            "y_long": -2.155607,
+            "z_alt": 100.0
+          },
+          {
+            "command": 16,
+            "x_lat": 51.220552,
+            "y_long": -2.153297,
+            "z_alt": 120.0
+          },
+          {
+            "command": 16,
+            "x_lat": 51.221852,
+            "y_long": -2.151797,
+            "z_alt": 120.0
+          },
+          {
+            "command": 16,
+            "x_lat": 51.222252,
+            "y_long": -2.154297,
+            "z_alt": 100.0
+          },
+          {
+            "command": 21,
+            "x_lat": 51.219252,
+            "y_long": -2.154797,
+            "z_alt": 0.0
+          }
+        ],
+        "current_waypoint_index": 0
+      },
+      "global_position": {
+        "latitude": 51.218552,
+        "longitude": -2.155607,
+        "altitude": 0.0
+      },
+      "imu_data": {
+        "roll": 0.0,
+        "pitch": 2.0,
+        "yaw": 45.0
+      },
+      "fov_configuration": {
+        "timestamp": 1737525600,
+        "min_azimuth_deg": -60,
+        "max_azimuth_deg": 60,
+        "min_elevation_deg": -36,
+        "max_elevation_deg": 36,
+        "search_mode_active": true,
+        "track_mode_active": false,
+        "horizontal_range_km": 3.0,
+        "beams": []
+      }
+    }
+  }
+}

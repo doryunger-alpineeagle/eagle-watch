@@ -1,0 +1,46 @@
+.agent-commands-tab-container {
+  @apply w-full h-full flex flex-col;
+  padding: 0.5rem 0;
+}
+
+.agent-commands-group {
+  @apply w-full;
+  border-bottom: 0.0625rem solid #6b7280;
+}
+
+.agent-commands-group:last-child {
+  border-bottom: none;
+}
+
+.agent-commands-group-header {
+  @apply w-full flex items-center justify-between py-2 px-4 cursor-pointer transition-colors duration-200;
+  background: transparent;
+  border: none;
+  @apply text-textPrimary font-roboto font-semibold text-sm tracking-wide;
+}
+
+.agent-commands-group-header:hover {
+  @apply bg-menuItemBackground;
+}
+
+.agent-commands-group-label {
+  @apply text-textPrimary font-roboto font-semibold text-sm tracking-wide;
+}
+
+.agent-commands-group-arrow {
+  @apply text-textPrimary text-xs;
+  transition: transform 0.2s;
+}
+
+.agent-commands-group-content {
+  @apply w-full px-4 pb-3;
+}
+
+.agent-command-item {
+  @apply w-full mt-2;
+}
+
+.agent-command-item:first-child {
+  margin-top: 0;
+}
+

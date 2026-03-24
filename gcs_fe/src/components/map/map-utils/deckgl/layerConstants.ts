@@ -1,0 +1,18 @@
+export const LAYER_CONSTANTS = {
+  COLLISION: {
+    THRESHOLD_METERS: 100,
+    SEVERITY_THRESHOLD: 50,
+  },
+  FOV: {
+    OPACITY_MULTIPLIER: 1,
+    OPACITY_MULTIPLIER_WITH_BEAMS: 0.2,
+  },
+  ALTITUDE: {
+    BASE_ZOOM: 20,
+    ZOOM_MULTIPLIER: 2,
+    BASE_DIMENSIONS: {
+      WIDTH_METERS: 12,
+      HEIGHT_METERS: 8,
+    },
+  },
+} as const;

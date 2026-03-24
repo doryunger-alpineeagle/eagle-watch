@@ -1,0 +1,569 @@
+{
+    "versions": {
+        "sandbox": {
+            "modules": []
+        }
+    },
+    "modules": {},
+    "conditional_modules": {},
+    "environment_variables": {
+        "playback": {
+            "description": "Scenario playback configuration for sandbox manager",
+            "variables": {
+                "SCENARIO": {
+                    "type": "string",
+                    "description": "Scenario folder name to load",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": "capstone"
+                },
+                "PLAYBACK_SPEED": {
+                    "type": "number",
+                    "description": "Timeline playback speed multiplier (1.0 = realtime, 2.0 = 2x faster)",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": 1.0
+                },
+                "LOOP": {
+                    "type": "boolean",
+                    "description": "Restart timeline when complete",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": true
+                }
+            }
+        },
+        "swarm": {
+            "description": "Swarm configuration for sandbox",
+            "variables": {
+                "SWARM_AGENTS": {
+                    "type": "string",
+                    "description": "Comma-separated list of agent IDs",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "uav1,uav2"
+                },
+                "RADAR_PAYLOAD": {
+                    "type": "string",
+                    "description": "Radar payload agent",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "uav1"
+                },
+                "DEFAULT_RADAR_YAW_OFFSET": {
+                    "type": "number",
+                    "description": "Radar field of view offset",
+                    "services": [
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": -90
+                },
+                "DEFAULT_CAMERA_FOV_OFFSET": {
+                    "type": "number",
+                    "description": "Camera field of view offset",
+                    "services": [
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": -45
+                }
+            }
+        },
+        "features": {
+            "description": "Feature flags for sandbox",
+            "variables": {
+                "MAP_MARKERS": {
+                    "type": "boolean",
+                    "description": "Enable map markers",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "RADAR_BEAMS": {
+                    "type": "boolean",
+                    "description": "Enable radar beams visualization",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "MAP_BUTTONS": {
+                    "type": "boolean",
+                    "description": "Enable map buttons",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "TIME_TRACKING": {
+                    "type": "boolean",
+                    "description": "Enable time tracking",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "COLLISION_DETECTION": {
+                    "type": "boolean",
+                    "description": "Enable collision detection",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "EAGLE_PILOT_INTEGRATION": {
+                    "type": "boolean",
+                    "description": "Enable eagle pilot integration",
+                    "services": [
+                        "gcs_fe",
+                        "gcs_be"
+                    ],
+                    "default": false
+                },
+                "TARGET_BUBBLE": {
+                    "type": "boolean",
+                    "description": "Enable target bubble",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "HOT_KEYS": {
+                    "type": "boolean",
+                    "description": "Enable hot keys",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "ALLOW_COMMANDS": {
+                    "type": "boolean",
+                    "description": "Enable sending commands to agents",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "DETECTION_CLUSTER_POPUP": {
+                    "type": "boolean",
+                    "description": "Enable detection cluster popup for overlapping detections",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "USE_VISNAV": {
+                    "type": "boolean",
+                    "description": "Enable visual navigation data (visnav position and status)",
+                    "services": [
+                        "gcs_be"
+                    ],
+                    "default": true
+                }
+            }
+        },
+        "mode": {
+            "description": "System mode configuration for sandbox",
+            "variables": {
+                "IS_SIM": {
+                    "type": "boolean",
+                    "description": "Sandbox runs in simulation mode",
+                    "services": [
+                        "gcs_fe",
+                        "gcs_be"
+                    ],
+                    "default": true
+                },
+                "IS_DEMO_MODE": {
+                    "type": "boolean",
+                    "description": "Sandbox runs in demo mode",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "IS_MISSION_MODE": {
+                    "type": "boolean",
+                    "description": "Enable mission mode UI",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "IS_TEST_MODE": {
+                    "type": "boolean",
+                    "description": "Test mode flag",
+                    "services": [
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "IS_SWARM_MODE": {
+                    "type": "boolean",
+                    "description": "Swarm mode operation",
+                    "services": [
+                        "gcs_be",
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "TUTORIAL_MODE": {
+                    "type": "boolean",
+                    "description": "Enable tutorial mode with auto-start and guided tour",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": false
+                }
+            }
+        },
+        "redis": {
+            "description": "Redis configuration - sandbox runs Redis internally on localhost",
+            "variables": {
+                "REDIS_HOST": {
+                    "type": "string",
+                    "description": "Redis host address (localhost for sandbox since Redis runs internally)",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": "localhost"
+                },
+                "REDIS_PORT": {
+                    "type": "string",
+                    "description": "Redis port",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": "6379"
+                }
+            }
+        },
+        "react": {
+            "description": "Frontend configuration for sandbox",
+            "variables": {
+                "REACT_APP_IS_SIM": {
+                    "type": "boolean",
+                    "reference": "IS_SIM",
+                    "description": "Frontend simulation mode flag",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_IS_DEMO_MODE": {
+                    "type": "boolean",
+                    "reference": "IS_DEMO_MODE",
+                    "description": "Frontend demo mode flag",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_SWARM_AGENTS": {
+                    "type": "string",
+                    "reference": "SWARM_AGENTS",
+                    "description": "Frontend swarm agents list",
+                    "services": [
+                        "gcs_fe"
+                    ]
+                },
+                "REACT_APP_ANIMATION_FRAME_RATE": {
+                    "type": "number",
+                    "description": "Animation frame rate",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": 30
+                },
+                "REACT_APP_RADAR_FOV_ANGLE": {
+                    "type": "number",
+                    "description": "Radar field of view angle",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": 25
+                },
+                "REACT_APP_CAMERA_FOV_ANGLE": {
+                    "type": "number",
+                    "description": "Camera field of view angle",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": 30
+                },
+                "REACT_APP_DETECTION_RING_RADIUS": {
+                    "type": "number",
+                    "description": "Detection ring radius",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": 150
+                },
+                "REACT_APP_MAX_RADAR_DISTANCE": {
+                    "type": "number",
+                    "description": "Maximum radar detection distance",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": 2000
+                },
+                "REACT_APP_MAX_CAMERA_DISTANCE": {
+                    "type": "number",
+                    "description": "Maximum camera detection distance",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": 1500
+                },
+                "REACT_APP_DEFAULT_CAMERA_FOV_OFFSET": {
+                    "type": "number",
+                    "description": "Camera field of view offset",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "DEFAULT_CAMERA_FOV_OFFSET"
+                },
+                "REACT_APP_DEFAULT_RADAR_YAW_OFFSET": {
+                    "type": "number",
+                    "description": "Radar field of view offset",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "DEFAULT_RADAR_YAW_OFFSET"
+                },
+                "REACT_APP_AGENT_TYPE": {
+                    "type": "string",
+                    "description": "Agent type",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "uav"
+                },
+                "REACT_APP_IS_MISSION_MODE": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "IS_MISSION_MODE"
+                },
+                "REACT_APP_USE_EXTERNAL_DETECTION_BUTTON": {
+                    "type": "boolean",
+                    "description": "Use external detection button",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "REACT_APP_TIME_TRACKING": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "TIME_TRACKING"
+                },
+                "REACT_APP_IS_TEST_MODE": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "IS_TEST_MODE"
+                },
+                "REACT_APP_IS_SWARM_MODE": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "IS_SWARM_MODE"
+                },
+                "REACT_APP_MAP_MARKERS": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "MAP_MARKERS"
+                },
+                "REACT_APP_MAP_BUTTONS": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "MAP_BUTTONS"
+                },
+                "REACT_APP_RADAR_BEAMS": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "RADAR_BEAMS"
+                },
+                "REACT_APP_COLLISION_DETECTION": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "COLLISION_DETECTION"
+                },
+                "REACT_APP_USE_SILVUS_DATA": {
+                    "type": "boolean",
+                    "description": "Silvus data disabled in sandbox",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": false
+                },
+                "REACT_APP_TARGET_BUBBLE": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "TARGET_BUBBLE"
+                },
+                "REACT_APP_EAGLE_PILOT_INTEGRATION": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "EAGLE_PILOT_INTEGRATION"
+                },
+                "REACT_APP_HOT_KEYS": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "HOT_KEYS"
+                },
+                "REACT_APP_ALLOW_COMMANDS": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "ALLOW_COMMANDS"
+                },
+                "REACT_APP_DETECTION_CLUSTER_POPUP": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "DETECTION_CLUSTER_POPUP"
+                },
+                "REACT_APP_USE_VISNAV": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "USE_VISNAV"
+                },
+                "REACT_APP_TUTORIAL_MODE": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "TUTORIAL_MODE"
+                },
+                "REACT_APP_RADAR_PAYLOAD": {
+                    "type": "string",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "RADAR_PAYLOAD"
+                },
+                "REACT_APP_DEFAULT_HOME_POSITION": {
+                    "type": "object",
+                    "description": "Default map home position (latitude, longitude, altitude)",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": {
+                        "latitude": 51.219252,
+                        "longitude": -2.154797,
+                        "altitude": 102
+                    }
+                },
+                "SCENARIO_HOME_POSITIONS": {
+                    "type": "object",
+                    "description": "Home position per scenario. When a scenario is selected the matching position is injected into Redis so the map updates accordingly.",
+                    "services": [
+                        "sandbox"
+                    ],
+                    "default": {
+                        "basic_single_uav": {
+                            "latitude": 48.3225,
+                            "longitude": 11.94861,
+                            "altitude": 0.0
+                        },
+                        "capstone": {
+                            "latitude": 51.219252,
+                            "longitude": -2.154797,
+                            "altitude": 0.0
+                        }
+                    }
+                }
+            }
+        },
+        "sandbox_node": {
+            "description": "Sandbox ROS2 node configuration for ICN publishing",
+            "variables": {
+                "EXTERNAL_STATUS_REPORT_RATE_HZ": {
+                    "type": "number",
+                    "description": "External status report rate in times per second (Hz). Only forward when > 0. Default 0 disables.",
+                    "services": [
+                        "sandbox_node"
+                    ],
+                    "default": 0
+                },
+                "EXTERNAL_DETECTION_BROADCAST_RATE_HZ": {
+                    "type": "number",
+                    "description": "External detection broadcast rate in times per second (Hz). Only forward when > 0. Default 0 disables.",
+                    "services": [
+                        "sandbox_node"
+                    ],
+                    "default": 0
+                },
+                "ROS_DOMAIN_ID": {
+                    "type": "string",
+                    "description": "ROS2 domain ID - must match eagle-connect-core",
+                    "services": [
+                        "sandbox_node"
+                    ],
+                    "default": "${ROS_DOMAIN_ID:-99}"
+                }
+            }
+        },
+        "offline_map": {
+            "description": "Map configuration for sandbox - Erding, Germany area (20km x 20km)",
+            "variables": {
+                "USE_OFFLINE_MAP": {
+                    "type": "boolean",
+                    "description": "Use offline mbtiles for Erding, Germany area",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": true
+                },
+                "REACT_APP_USE_OFFLINE_MAP": {
+                    "type": "boolean",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "reference": "USE_OFFLINE_MAP"
+                },
+                "MBTILES_DIR": {
+                    "type": "string",
+                    "description": "Directory containing mbtiles files",
+                    "services": [
+                        "gcs_fe"
+                    ],
+                    "default": "/app/mbtiles"
+                }
+            }
+        }
+    },
+    "volumes": {},
+    "commands": {}
+}

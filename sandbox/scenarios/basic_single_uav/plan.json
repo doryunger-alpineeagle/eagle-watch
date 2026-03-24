@@ -1,0 +1,75 @@
+{
+  "commands": [
+    {
+      "id": 1,
+      "type": "takeoff",
+      "agent_id": "uav1",
+      "params": {
+        "target_altitude": 100.0,
+        "vertical_speed_mps": 10.0,
+        "update_rate": 6.0,
+        "altitude_type": "relative"
+      }
+    },
+    {
+      "id": 2,
+      "type": "navigate",
+      "agent_id": "uav1",
+      "params": {
+        "waypoints": [
+          {
+            "latitude": 48.327,
+            "longitude": 11.96032,
+            "altitude": 150.0
+          }
+        ],
+        "speed_mps": 18.0,
+        "update_rate": 10.0
+      }
+    },
+    {
+      "id": 3,
+      "type": "orbit",
+      "agent_id": "uav1",
+      "params": {
+        "center_lat": 48.3285,
+        "center_lon": 11.95661,
+        "center_alt": 150.0,
+        "radius": 250.0,
+        "clockwise": false,
+        "speed_mps": 12.0,
+        "duration": 3600.0,
+        "update_rate": 10.0
+      }
+    },
+    {
+      "id": 4,
+      "type": "navigate",
+      "agent_id": "uav1",
+      "params": {
+        "waypoints": [
+          {
+            "latitude": 48.3405,
+            "longitude": 11.94861,
+            "altitude": 150.0
+          }
+        ],
+        "speed_mps": 12.0,
+        "update_rate": 10.0
+      }
+    },
+    {
+      "id": 5,
+      "type": "landing",
+      "agent_id": "uav1",
+      "params": {
+        "home_lat": 48.3225,
+        "home_lon": 11.94861,
+        "home_alt": 0.0,
+        "speed_mps": 12.0,
+        "vertical_speed_mps": 8.0,
+        "update_rate": 2.0
+      }
+    }
+  ]
+}

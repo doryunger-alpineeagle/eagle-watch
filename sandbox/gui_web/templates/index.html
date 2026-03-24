@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EagleWatch Simulation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #FFFFFF;
+            padding: 16px 20px;
+        }
+        
+        .container {
+            width: 100%;
+        }
+        
+        /* Header with logo */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #a0a0a0;
+        }
+        
+        .header-logo-left {
+            width: 56px;
+            height: 42px;
+            margin-right: 14px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .header-logo-right {
+            width: 80px;
+            height: 42px;
+            margin-left: 14px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        
+        /* Collapsible Category */
+        .category {
+            margin-bottom: 8px;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 2px solid #505050;
+        }
+        
+        .category-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+        
+        .category.disabled .category-title {
+            color: #606060;
+        }
+        
+        .category-arrow {
+            color: #a0a0a0;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .category-arrow:hover {
+            color: #c0c0c0;
+        }
+        
+        .category.disabled .category-arrow {
+            color: #505050;
+        }
+        
+        
+        .category-content {
+            display: none;
+            padding: 12px 0;
+        }
+        
+        .category.open .category-content {
+            display: block;
+        }
+        
+        .category.disabled .category-header {
+            cursor: not-allowed;
+        }
+        
+        .category.disabled .category-content {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            background: #2b2b2b;
+            color: #FFFFFF;
+        }
+        
+        .btn:hover:not(:disabled) {
+            background: #3d3d3d;
+        }
+        
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .btn-small {
+            width: 90px;
+            flex: none;
+        }
+        
+        /* Form Elements */
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .form-label {
+            width: 110px;
+            font-size: 15px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+        
+        .form-select, .form-input {
+            flex: 1;
+            padding: 10px 12px;
+            background: #2b2b2b;
+            border: 1px solid #505050;
+            border-radius: 4px;
+            color: #FFFFFF;
+            font-size: 15px;
+            min-width: 0;
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 12 12'%3E%3Cpath fill='%230DA188' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 32px;
+        }
+        
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: #0DA188;
+        }
+        
+        /* Two Column Layout */
+        .two-column {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .column-label {
+            font-size: 14px;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+        
+        .column .form-input {
+            width: 100%;
+        }
+        
+        /* Button Row (centered) */
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        
+        /* Status Indicator */
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #606060;
+        }
+        
+        .status-dot.running {
+            background: #4caf50;
+            box-shadow: 0 0 8px #4caf50;
+        }
+        
+        .status-dot.stopped {
+            background: #f44336;
+        }
+        
+        /* Message Toast */
+        .message {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        
+        .message.success {
+            background: #2e7d32;
+            color: white;
+        }
+        
+        .message.error {
+            background: #c62828;
+            color: white;
+        }
+        
+        .detection-entry {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            background: #1e1e1e;
+            border: 1px solid #404040;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+        
+        .detection-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            object-fit: contain;
+            filter: brightness(0.7);
+        }
+        
+        .detection-label {
+            flex: 1;
+            font-size: 13px;
+            color: #c0c0c0;
+        }
+        
+        .btn-remove {
+            padding: 4px 10px;
+            background: #3a1c1c;
+            border: 1px solid #6b2c2c;
+            border-radius: 3px;
+            color: #e07070;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .btn-remove:hover {
+            background: #5a2020;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="/static/eaglewatch-logo.png" alt="EagleWatch" class="header-logo-left" onerror="this.style.display='none'">
+            <div class="header-text">
+                <h1>EagleWatch Sandbox</h1>
+                <div class="subtitle">Sandbox Controller</div>
+            </div>
+            <img src="/static/alpine-eagle-logo.png" alt="Alpine Eagle" class="header-logo-right" onerror="this.style.display='none'">
+        </div>
+        
+        <!-- SCENARIO LABEL -->
+        <div id="scenarioLabel" style="font-size: 15px; color: #a0a0a0; margin-bottom: 10px; padding: 6px 0;">
+            Scenario: <span id="scenarioName" style="color: #FFFFFF; font-weight: 600;">—</span>
+        </div>
+        
+        <!-- SIMULATION -->
+        <div class="category open" id="catSimulation">
+            <div class="category-header" onclick="toggleCategory('catSimulation')">
+                <span class="category-title">Simulation</span>
+                <span class="category-arrow">▲</span>
+            </div>
+            <div class="category-content">
+                <div class="status-row">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Stopped</span>
+                </div>
+                <div class="button-group">
+                    <button class="btn" id="btnStart" onclick="runCommand('start')" disabled>Start</button>
+                    <button class="btn" id="btnRestart" onclick="runCommand('restart')" disabled>Restart</button>
+                    <button class="btn" id="btnStop" onclick="runCommand('stop')" disabled>Stop</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AGENT -->
+        <div class="category disabled" id="catAgent">
+            <div class="category-header" onclick="toggleCategory('catAgent')">
+                <span class="category-title">Agent</span>
+                <span class="category-arrow">▼</span>
+            </div>
+            <div class="category-content">
+                <div class="form-row" style="margin-bottom: 10px;">
+                    <select class="form-select" id="agentSelect" onchange="onAgentChange()" style="width: 100%;">
+                        <option value="">(no agents)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">State</span>
+                    <select class="form-select" id="agentState" onchange="onAgentStateChange()">
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Battery</span>
+                    <select class="form-select" id="profileBattery" onchange="onProfileChange('battery')">
+                        <option value="Healthy">Healthy</option>
+                        <option value="Low">Low</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Network</span>
+                    <select class="form-select" id="profileSilvus" onchange="onProfileChange('silvus')">
+                        <option value="Healthy">Healthy</option>
+                        <option value="Low">Low</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">GPS</span>
+                    <select class="form-select" id="profileGps" onchange="onProfileChange('gps')">
+                        <option value="Healthy">Healthy</option>
+                        <option value="Low">Low</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">VisNav</span>
+                    <div style="display: flex; align-items: center; flex: 1; gap: 10px;">
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; color: #a0a0a0;">
+                            <input type="checkbox" id="visnavEnabled" onchange="onVisnavToggle()" style="accent-color: #0DA188; width: 16px; height: 16px;">
+                            <span id="visnavLabel">Off</span>
+                        </label>
+                        <select class="form-select" id="visnavStatus" onchange="onVisnavStatusChange()" style="flex: 1; display: none;">
+                            <option value="tracking">Tracking</option>
+                            <option value="unstable">Unstable</option>
+                            <option value="uninitialized">Uninitialized</option>
+                            <option value="no image">No Image</option>
+                            <option value="too low">Too Low</option>
+                            <option value="relocalization">Relocalization</option>
+                            <option value="fail">Fail</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RADAR BEAMS -->
+        <div class="category disabled" id="catRadarBeams">
+            <div class="category-header" onclick="toggleCategory('catRadarBeams')">
+                <span class="category-title">Radar Beams</span>
+                <span class="category-arrow">▼</span>
+            </div>
+            <div class="category-content">
+                <div class="two-column">
+                    <div class="column">
+                        <div class="column-label">Focused Beams Range</div>
+                        <input type="text" class="form-input" id="focusedRange" value="15" oninput="onRadarConfigChange()">
+                    </div>
+                    <div class="column">
+                        <div class="column-label">Beams Distance Range</div>
+                        <input type="text" class="form-input" id="distanceRange" value="2000" oninput="onRadarConfigChange()">
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-small" id="btnRadarToggle" onclick="toggleRadarBeams()">Show</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ORBIT -->
+        <div class="category disabled" id="catOrbit">
+            <div class="category-header" onclick="toggleCategory('catOrbit')">
+                <span class="category-title">Orbit</span>
+                <span class="category-arrow">▼</span>
+            </div>
+            <div class="category-content">
+                <div class="two-column">
+                    <div class="column">
+                        <div class="column-label">Radius (m)</div>
+                        <input type="text" class="form-input" id="orbitRadius" value="">
+                    </div>
+                    <div class="column">
+                        <div class="column-label">Altitude (m)</div>
+                        <input type="text" class="form-input" id="orbitAltitude" value="">
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-small" id="btnOrbitApply" onclick="onOrbitApply()">Apply</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DETECTIONS -->
+        <div class="category disabled" id="catDetections">
+            <div class="category-header" onclick="toggleCategory('catDetections')">
+                <span class="category-title">Detections</span>
+                <span class="category-arrow">▼</span>
+            </div>
+            <div class="category-content">
+                <div class="two-column">
+                    <div class="column">
+                        <div class="column-label">Type</div>
+                        <select class="form-input" id="detectionType">
+                            <option value="unknown">Unknown</option>
+                            <option value="external">External</option>
+                        </select>
+                    </div>
+                    <div class="column">
+                        <div class="column-label">Altitude (m)</div>
+                        <input type="text" class="form-input" id="detectionAltitude" value="" placeholder="">
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-small" id="btnDetection" onclick="onDetectionAdd()" disabled>Add</button>
+                </div>
+                <div id="detectionList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="message" id="message"></div>
+    
+    <script>
+        let simulationRunning = false;
+        let radarShowState = false;
+        let activeDetections = [];
+        const MAX_DETECTIONS = 2;
+        let scenarioSelected = false;
+        
+        async function fetchScenarioLabel() {
+            try {
+                const response = await fetch('/api/scenarios');
+                const data = await response.json();
+                
+                if (data.success && data.selected) {
+                    const scenarios = data.scenarios || [];
+                    const match = scenarios.find(s => s.name === data.selected);
+                    const displayName = match ? (match.display_name || match.name) : data.selected;
+                    document.getElementById('scenarioName').textContent = displayName;
+                    scenarioSelected = true;
+                } else {
+                    document.getElementById('scenarioName').textContent = '—';
+                    scenarioSelected = true;
+                }
+                updateSimulationButtons();
+            } catch (e) {}
+        }
+        
+        function toggleCategory(id) {
+            const cat = document.getElementById(id);
+            if (cat.classList.contains('disabled')) return;
+            cat.classList.toggle('open');
+            const arrow = cat.querySelector('.category-arrow');
+            arrow.textContent = cat.classList.contains('open') ? '▲' : '▼';
+        }
+        
+        function showMessage(text, type = 'success') {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = 'message show ' + type;
+            setTimeout(() => msg.classList.remove('show'), 3000);
+        }
+        
+        function updateSimulationButtons() {
+            document.getElementById('btnStart').disabled = simulationRunning || !scenarioSelected;
+            document.getElementById('btnRestart').disabled = !simulationRunning;
+            document.getElementById('btnStop').disabled = !simulationRunning;
+            
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+            if (simulationRunning) {
+                dot.classList.add('running');
+                dot.classList.remove('stopped');
+                text.textContent = 'Running';
+            } else {
+                dot.classList.remove('running');
+                dot.classList.add('stopped');
+                text.textContent = 'Stopped';
+            }
+            
+            const agentCat = document.getElementById('catAgent');
+            if (simulationRunning) {
+                agentCat.classList.remove('disabled');
+            } else {
+                agentCat.classList.add('disabled');
+            }
+        }
+        
+        async function runCommand(cmd) {
+            const btn = document.getElementById('btn' + cmd.charAt(0).toUpperCase() + cmd.slice(1));
+            btn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/command', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command: cmd })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                    if (cmd === 'start' || cmd === 'restart') {
+                        simulationRunning = true;
+                    }
+                    if (cmd === 'stop' || cmd === 'restart') {
+                        if (cmd === 'stop') simulationRunning = false;
+                        radarShowState = false;
+                        activeDetections = [];
+                        document.getElementById('btnRadarToggle').textContent = 'Show';
+                        document.getElementById('catRadarBeams').classList.add('disabled');
+                        document.getElementById('catOrbit').classList.add('disabled');
+                        document.getElementById('orbitRadius').value = '';
+                        document.getElementById('orbitAltitude').value = '';
+                        orbitParamsFetched = false;
+                        document.getElementById('catDetections').classList.add('disabled');
+                        document.getElementById('visnavEnabled').checked = false;
+                        document.getElementById('visnavStatus').style.display = 'none';
+                        document.getElementById('visnavLabel').textContent = 'Off';
+                        document.getElementById('visnavLabel').style.color = '#a0a0a0';
+                        refreshDetectionButton();
+                        renderDetectionList();
+                    }
+                    updateSimulationButtons();
+                    if (simulationRunning) pollForAirborne();
+                } else {
+                    showMessage(data.error || 'Command failed', 'error');
+                }
+            } catch (e) {
+                showMessage('Connection error', 'error');
+            }
+            
+            setTimeout(() => updateSimulationButtons(), 300);
+        }
+        
+        async function fetchStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const select = document.getElementById('agentSelect');
+                    const currentValue = select.value;
+                    select.innerHTML = '';
+                    
+                    if (data.agents && data.agents.length > 0) {
+                        for (const agent of data.agents) {
+                            const opt = document.createElement('option');
+                            opt.value = agent;
+                            opt.textContent = agent;
+                            select.appendChild(opt);
+                        }
+                        if (currentValue && data.agents.includes(currentValue)) {
+                            select.value = currentValue;
+                        }
+                    } else {
+                        const opt = document.createElement('option');
+                        opt.value = '';
+                        opt.textContent = '(no agents)';
+                        select.appendChild(opt);
+                    }
+                    
+                    const agentId = select.value;
+                    if (agentId && data.agent_data && data.agent_data[agentId]) {
+                        const info = data.agent_data[agentId];
+                        document.getElementById('agentState').value = info.online ? 'Online' : 'Offline';
+                        
+                        const visnavCheckbox = document.getElementById('visnavEnabled');
+                        const visnavSelect = document.getElementById('visnavStatus');
+                        const visnavLabel = document.getElementById('visnavLabel');
+                        visnavCheckbox.checked = !!info.visnav_active;
+                        visnavSelect.style.display = info.visnav_active ? '' : 'none';
+                        visnavLabel.textContent = info.visnav_active ? 'On' : 'Off';
+                        visnavLabel.style.color = info.visnav_active ? '#0DA188' : '#a0a0a0';
+                        if (info.visnav_active && info.visnav_status) {
+                            visnavSelect.value = info.visnav_status;
+                        }
+                        
+                        if (info.airborne && simulationRunning) {
+                            document.getElementById('catRadarBeams').classList.remove('disabled');
+                        }
+                        
+                        if (info.has_orbit && simulationRunning) {
+                            document.getElementById('catDetections').classList.remove('disabled');
+                            refreshDetectionButton();
+                        } else {
+                            document.getElementById('catDetections').classList.add('disabled');
+                        }
+                        
+                        if (info.altitude != null) {
+                            document.getElementById('detectionAltitude').placeholder = Math.round(info.altitude);
+                        }
+                    }
+                    
+                    const orbitCat = document.getElementById('catOrbit');
+                    if (agentId && data.agent_data && data.agent_data[agentId] && data.agent_data[agentId].has_orbit && simulationRunning) {
+                        if (orbitCat.classList.contains('disabled')) {
+                            orbitCat.classList.remove('disabled');
+                            fetchOrbitParams();
+                        }
+                    } else {
+                        orbitCat.classList.add('disabled');
+                    }
+
+                    if (data.active_detections) {
+                        var serverTrackIds = data.active_detections.map(function(d) { return d.track_id; });
+                        var changed = activeDetections.length !== serverTrackIds.length ||
+                            activeDetections.some(function(d) { return serverTrackIds.indexOf(d.trackId) === -1; });
+                        if (changed) {
+                            activeDetections = activeDetections.filter(function(d) {
+                                return serverTrackIds.indexOf(d.trackId) !== -1;
+                            });
+                            refreshDetectionButton();
+                            renderDetectionList();
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+        
+        function pollForAirborne() {
+            if (!simulationRunning) return;
+            
+            const checkAirborne = async () => {
+                if (!simulationRunning) return;
+                
+                try {
+                    const response = await fetch('/api/status');
+                    const data = await response.json();
+                    if (data.success) {
+                        const agentId = document.getElementById('agentSelect').value;
+                        if (agentId && data.agent_data && data.agent_data[agentId]) {
+                            if (data.agent_data[agentId].airborne) {
+                                document.getElementById('catRadarBeams').classList.remove('disabled');
+                                return;
+                            }
+                        }
+                    }
+                } catch (e) {}
+                
+                setTimeout(checkAirborne, 1000);
+            };
+            
+            setTimeout(checkAirborne, 1000);
+        }
+        
+        function onAgentChange() {
+            fetchStatus();
+            fetchProfile();
+        }
+        
+        async function onAgentStateChange() {
+            const agentId = document.getElementById('agentSelect').value;
+            const state = document.getElementById('agentState').value;
+            if (!agentId) return;
+            
+            try {
+                await fetch('/api/agent/state', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, offline: state === 'Offline' })
+                });
+            } catch (e) {}
+        }
+        
+        async function fetchProfile() {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            try {
+                const response = await fetch(`/api/profile?agent_id=${agentId}`);
+                const data = await response.json();
+                
+                if (data.success && data.profile && data.profile.profile) {
+                    const profile = data.profile.profile;
+                    const keywordToAlias = {
+                        battery: { battery_ok: 'Healthy', battery_low: 'Low', battery_critical: 'Critical' },
+                        silvus: { signal_ok: 'Healthy', signal_weak: 'Low', signal_critical: 'Critical' },
+                        gps: { gps_health_ok: 'Healthy', gps_health_low: 'Low', gps_health_critical: 'Critical' }
+                    };
+                    
+                    if (profile.battery && keywordToAlias.battery[profile.battery]) {
+                        document.getElementById('profileBattery').value = keywordToAlias.battery[profile.battery];
+                    }
+                    if (profile.silvus && keywordToAlias.silvus[profile.silvus]) {
+                        document.getElementById('profileSilvus').value = keywordToAlias.silvus[profile.silvus];
+                    }
+                    if (profile.gps && keywordToAlias.gps[profile.gps]) {
+                        document.getElementById('profileGps').value = keywordToAlias.gps[profile.gps];
+                    }
+                }
+            } catch (e) {}
+        }
+        
+        async function onProfileChange(category) {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            const aliasToKeyword = {
+                battery: { Healthy: 'battery_ok', Low: 'battery_low', Critical: 'battery_critical' },
+                silvus: { Healthy: 'signal_ok', Low: 'signal_weak', Critical: 'signal_critical' },
+                gps: { Healthy: 'gps_health_ok', Low: 'gps_health_low', Critical: 'gps_health_critical' }
+            };
+            
+            const selectId = 'profile' + category.charAt(0).toUpperCase() + category.slice(1);
+            const alias = document.getElementById(selectId).value;
+            const keyword = aliasToKeyword[category][alias];
+            if (!keyword) return;
+            
+            try {
+                await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, profile: { [category]: keyword } })
+                });
+            } catch (e) {}
+        }
+        
+        async function onVisnavToggle() {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            const enabled = document.getElementById('visnavEnabled').checked;
+            const statusSelect = document.getElementById('visnavStatus');
+            const label = document.getElementById('visnavLabel');
+            
+            statusSelect.style.display = enabled ? '' : 'none';
+            label.textContent = enabled ? 'On' : 'Off';
+            label.style.color = enabled ? '#0DA188' : '#a0a0a0';
+            
+            const status = enabled ? statusSelect.value : 'tracking';
+            
+            try {
+                await fetch('/api/visnav', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, enabled: enabled, status: status })
+                });
+            } catch (e) {}
+        }
+        
+        async function onVisnavStatusChange() {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            const enabled = document.getElementById('visnavEnabled').checked;
+            if (!enabled) return;
+            
+            const status = document.getElementById('visnavStatus').value;
+            
+            try {
+                await fetch('/api/visnav', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, enabled: true, status: status })
+                });
+            } catch (e) {}
+        }
+        
+        function toggleRadarBeams() {
+            radarShowState = !radarShowState;
+            document.getElementById('btnRadarToggle').textContent = radarShowState ? 'Hide' : 'Show';
+            onRadarConfigChange();
+        }
+        
+        async function onRadarConfigChange() {
+            const focusedRaw = document.getElementById('focusedRange').value;
+            const distanceRaw = document.getElementById('distanceRange').value;
+            const focused = parseInt(focusedRaw.replace(/\D/g, '') || '15');
+            const distance = parseInt(distanceRaw.replace(/\D/g, '') || '2000');
+            
+            try {
+                await fetch('/api/radar-beams', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ show: radarShowState, focused_range: focused, distance_range: distance })
+                });
+            } catch (e) {}
+        }
+        
+        function refreshDetectionButton() {
+            const btn = document.getElementById('btnDetection');
+            btn.disabled = activeDetections.length >= MAX_DETECTIONS;
+        }
+        
+        const DETECTION_ICONS = {
+            unknown: '/icons/threats-unknown-icon.png',
+            external: '/icons/threats-external-icon.png'
+        };
+        
+        function renderDetectionList() {
+            const container = document.getElementById('detectionList');
+            container.innerHTML = '';
+            activeDetections.forEach(function(det) {
+                const iconSrc = DETECTION_ICONS[det.type] || DETECTION_ICONS.unknown;
+                const entry = document.createElement('div');
+                entry.className = 'detection-entry';
+                entry.innerHTML =
+                    '<img class="detection-icon" src="' + iconSrc + '" alt="' + det.type + '">' +
+                    '<span class="detection-label">ID: ' + det.trackId + '</span>' +
+                    '<button class="btn-remove" onclick="onRemoveDetection(\'' + det.trackId + '\')">Remove</button>';
+                container.appendChild(entry);
+            });
+        }
+        
+        async function onDetectionAdd() {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId || activeDetections.length >= MAX_DETECTIONS) return;
+            
+            const detectionType = document.getElementById('detectionType').value;
+            const altitudeRaw = document.getElementById('detectionAltitude').value.trim();
+            const payload = { agent_id: agentId, detection_type: detectionType };
+            if (altitudeRaw !== '') {
+                const alt = parseFloat(altitudeRaw);
+                if (!isNaN(alt)) {
+                    payload.altitude = alt;
+                }
+            }
+            
+            try {
+                const response = await fetch('/api/detection', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    activeDetections.push({ trackId: data.track_id, type: detectionType });
+                    refreshDetectionButton();
+                    renderDetectionList();
+                }
+            } catch (e) {}
+        }
+        
+        async function onRemoveDetection(trackId) {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            try {
+                await fetch('/api/detection', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, track_id: trackId })
+                });
+                activeDetections = activeDetections.filter(function(d) { return d.trackId !== trackId; });
+                refreshDetectionButton();
+                renderDetectionList();
+            } catch (e) {}
+        }
+        
+        let orbitParamsFetched = false;
+        
+        async function fetchOrbitParams() {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            try {
+                const response = await fetch('/api/orbit?agent_id=' + agentId);
+                const data = await response.json();
+                if (data.success && data.orbit) {
+                    document.getElementById('orbitRadius').value = Math.round(data.orbit.radius);
+                    document.getElementById('orbitAltitude').value = Math.round(data.orbit.altitude);
+                    orbitParamsFetched = true;
+                }
+            } catch (e) {}
+        }
+        
+        async function onOrbitApply() {
+            const agentId = document.getElementById('agentSelect').value;
+            if (!agentId) return;
+            
+            const radiusRaw = document.getElementById('orbitRadius').value;
+            const altitudeRaw = document.getElementById('orbitAltitude').value;
+            const radius = parseFloat(radiusRaw);
+            const altitude = parseFloat(altitudeRaw);
+            
+            if (isNaN(radius) || radius <= 0) {
+                showMessage('Invalid radius', 'error');
+                return;
+            }
+            if (isNaN(altitude) || altitude <= 0) {
+                showMessage('Invalid altitude', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/orbit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agent_id: agentId, radius: radius, altitude: altitude })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                } else {
+                    showMessage(data.error || 'Orbit change failed', 'error');
+                }
+            } catch (e) {
+                showMessage('Connection error', 'error');
+            }
+        }
+        
+        window.addEventListener('load', function() {
+            document.body.style.overflow = 'auto';
+        });
+        
+        updateSimulationButtons();
+        fetchScenarioLabel();
+        fetchStatus();
+        setInterval(fetchStatus, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+FROM ros:humble-ros-base AS icn_msgs_build
+
+RUN apt-get update && apt-get install -y \
+    python3-colcon-common-extensions \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /ros2_ws/src
+COPY agents_manager/externals/EagleMsg/icn_msgs ./icn_msgs
+
+WORKDIR /ros2_ws
+RUN bash -c '. /opt/ros/humble/setup.bash && colcon build --packages-select icn_msgs'
+
+
+FROM ros:humble-ros-base
+
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=icn_msgs_build /ros2_ws/install /opt/icn_msgs
+
+COPY whl/gcs_shared_utils-*.whl /tmp/
+RUN python3 -m pip install --no-cache-dir /tmp/gcs_shared_utils-*.whl \
+    && rm -f /tmp/gcs_shared_utils-*.whl
+
+COPY sandbox/sandbox_node/requirements.txt /tmp/requirements.txt
+RUN python3 -m pip install --no-cache-dir -r /tmp/requirements.txt \
+    && rm -f /tmp/requirements.txt
+
+WORKDIR /app
+COPY sandbox/sandbox_node/ /app/sandbox_node/
+
+ENV REDIS_HOST=localhost
+ENV REDIS_PORT=6379
+ENV AGENT_IDS=uav1
+ENV ROS_DOMAIN_ID=99
+ENV SHOULD_REPORT_EXTERNALY=true
+
+CMD ["bash", "-c", ". /opt/ros/humble/setup.bash && . /opt/icn_msgs/local_setup.bash && python3 /app/sandbox_node/sandbox_node.py"]

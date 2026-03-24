@@ -1,0 +1,16 @@
+name: Capstone
+description: |
+  A single UAV performing a loiter-to-mission flight near Bath, UK.
+  Same flight profile as basic_single_uav relocated to 51.219N, -2.155W.
+
+version: "1.0"
+author: Eagle GCS Team
+
+timeline:
+  duration_seconds: 60
+  description: |
+    - 0-10s: UAV in loiter mode at 100m altitude
+    - 10-20s: Transition to mission mode, begin waypoint navigation
+    - 20-30s: Flying mission waypoints
+    - 30-40s: Radar detection appears
+    - 40-60s: Continue flight, detection moves

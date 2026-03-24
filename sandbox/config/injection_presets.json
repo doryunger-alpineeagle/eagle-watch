@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "schema_ref": "health_matrix",
+  "presets": {
+    "gps_health_ok": {
+      "category": "gps",
+      "description": "GPS healthy, 3D fix, good accuracy",
+      "values": {
+        "gps_health": {
+          "fix_type": 3,
+          "satellites_visible": 14,
+          "eph_cm": 80,
+          "h_acc_mm": 400
+        }
+      }
+    },
+    "gps_health_low": {
+      "category": "gps",
+      "description": "GPS weak: 2D fix, low satellites, degraded accuracy (warning band)",
+      "values": {
+        "gps_health": {
+          "fix_type": 2,
+          "satellites_visible": 6,
+          "eph_cm": 200,
+          "h_acc_mm": 1500
+        }
+      }
+    },
+    "gps_health_critical": {
+      "category": "gps",
+      "description": "GPS lost: no valid fix, very low satellites, poor accuracy (critical band)",
+      "values": {
+        "gps_health": {
+          "fix_type": 1,
+          "satellites_visible": 2,
+          "eph_cm": 400,
+          "h_acc_mm": 3000
+        }
+      }
+    },
+    "battery_ok": {
+      "category": "battery",
+      "description": "Battery healthy (e.g. >60%)",
+      "values": {
+        "soc": {
+          "percentage": 0.85
+        }
+      }
+    },
+    "battery_low": {
+      "category": "battery",
+      "description": "Battery low warning (30–60%)",
+      "values": {
+        "soc": {
+          "percentage": 0.45
+        }
+      }
+    },
+    "battery_critical": {
+      "category": "battery",
+      "description": "Battery critical (<30%)",
+      "values": {
+        "soc": {
+          "percentage": 0.15
+        }
+      }
+    },
+    "signal_ok": {
+      "category": "silvus",
+      "description": "Silvus signal strength good (above 50% threshold, ~-70dBm)",
+      "values": {
+        "signal_strength": {
+          "channel_1": -45.0,
+          "channel_2": -50.0
+        }
+      }
+    },
+    "signal_weak": {
+      "category": "silvus",
+      "description": "Silvus signal weak (below 30% threshold, triggers warning)",
+      "values": {
+        "signal_strength": {
+          "channel_1": -85.0,
+          "channel_2": -87.0
+        }
+      }
+    },
+    "signal_critical": {
+      "category": "silvus",
+      "description": "Silvus signal critical (below 15% threshold, triggers critical)",
+      "values": {
+        "signal_strength": {
+          "channel_1": -95.0,
+          "channel_2": -97.0
+        }
+      }
+    },
+    "connection_online": {
+      "category": "connection",
+      "description": "Agent reported online",
+      "values": {
+        "agent_status_fields": {
+          "isOnline": true
+        }
+      }
+    },
+    "connection_offline": {
+      "category": "connection",
+      "description": "Agent reported offline",
+      "values": {
+        "agent_status_fields": {
+          "isOnline": false
+        }
+      }
+    }
+  },
+  "category_to_data_path": {
+    "gps": "gps_health",
+    "battery": "soc",
+    "silvus": "signal_strength",
+    "connection": "agent_status_fields"
+  }
+}

@@ -1,0 +1,16 @@
+name: Basic Single UAV
+description: |
+  A single UAV performing a simple loiter-to-mission flight.
+  Demonstrates basic position updates, mode transitions, and radar detection.
+
+version: "1.0"
+author: Eagle GCS Team
+
+timeline:
+  duration_seconds: 60
+  description: |
+    - 0-10s: UAV in loiter mode at 100m altitude
+    - 10-20s: Transition to mission mode, begin waypoint navigation
+    - 20-30s: Flying mission waypoints
+    - 30-40s: Radar detection appears
+    - 40-60s: Continue flight, detection moves

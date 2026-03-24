@@ -1,0 +1,10 @@
+.git
+**/.git
+**/node_modules
+**/dist
+**/build
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+docs/
+github_assets/

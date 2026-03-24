@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EagleWatch Sandbox - Version Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #a0a0a0;
+        }
+
+        .header-logo-left {
+            width: 56px;
+            height: 42px;
+            margin-right: 14px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .header-logo-right {
+            width: 80px;
+            height: 42px;
+            margin-left: 14px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .status-card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .status-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-label {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .status-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .status-dot.running { background: #22c55e; }
+        .status-dot.stopped { background: #ef4444; }
+        .status-dot.launching { background: #f59e0b; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .version-select-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        select {
+            flex: 1;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        select:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #b91c1c;
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: #fff;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #444;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-row .btn {
+            flex: 1;
+        }
+
+        .progress-section {
+            display: none;
+        }
+
+        .progress-section.active {
+            display: block;
+        }
+
+        .progress-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #666;
+            transition: color 0.2s;
+        }
+
+        .progress-step.active {
+            color: #fff;
+        }
+
+        .progress-step.done {
+            color: #22c55e;
+        }
+
+        .progress-step.error {
+            color: #ef4444;
+        }
+
+        .step-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .step-icon.pending::before { content: "\25CB"; }
+        .step-icon.active::before { content: "\25CF"; color: #f59e0b; }
+        .step-icon.done::before { content: "\2713"; color: #22c55e; }
+        .step-icon.error::before { content: "\2717"; color: #ef4444; }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-label {
+            display: block;
+        }
+
+        .step-detail {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: #222;
+            border-radius: 3px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .links-section {
+            margin-top: 16px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #fff;
+            transition: border-color 0.15s;
+        }
+
+        .link-card:hover {
+            border-color: #2563eb;
+        }
+
+        .link-card .link-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .link-card .link-arrow {
+            color: #888;
+            font-size: 18px;
+        }
+
+        .error-banner {
+            background: #1a0000;
+            border: 1px solid #dc2626;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            color: #ef4444;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-banner.visible {
+            display: block;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #444;
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .refresh-btn {
+            background: none;
+            border: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            padding: 0;
+        }
+
+        .refresh-btn:hover {
+            text-decoration: underline;
+        }
+
+        .version-loading {
+            color: #666;
+            font-size: 14px;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="/manager/static/eaglewatch-logo.png" alt="EagleWatch" class="header-logo-left" onerror="this.style.display='none'">
+            <div class="header-text">
+                <h1>EagleWatch Sandbox</h1>
+                <div class="subtitle">Version Manager</div>
+            </div>
+            <img src="/manager/static/alpine-eagle-logo.png" alt="Alpine Eagle" class="header-logo-right" onerror="this.style.display='none'">
+        </div>
+
+        <div id="error-banner" class="error-banner"></div>
+
+        <div class="section">
+            <div class="section-title">Status</div>
+            <div class="status-card">
+                <div class="status-row">
+                    <span class="status-label">Sandbox</span>
+                    <span class="status-value" id="status-text">
+                        <span class="status-dot stopped" id="status-dot"></span>
+                        <span id="status-label">Checking...</span>
+                    </span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Version</span>
+                    <span class="status-value" id="current-version">-</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Scenario</span>
+                    <span class="status-value" id="current-scenario">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="version-section">
+            <div class="section-title">
+                Select Version
+                <button class="refresh-btn" id="refresh-versions-btn" onclick="loadVersions(true)">&nbsp;refresh</button>
+            </div>
+            <div id="version-loading" class="version-loading">
+                <span class="loading-spinner"></span> Loading versions...
+            </div>
+            <div id="version-controls" style="display:none;">
+                <div class="version-select-row">
+                    <select id="version-select">
+                        <option value="">Select a version...</option>
+                    </select>
+                </div>
+                <div class="version-select-row" style="margin-top: 10px;">
+                    <select id="scenario-select">
+                        <option value="">Loading scenarios...</option>
+                    </select>
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="launch-btn" onclick="launchSandbox()" disabled>Launch</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section progress-section" id="progress-section">
+            <div class="section-title">Launch Progress</div>
+            <div class="status-card">
+                <ul class="progress-steps" id="progress-steps">
+                    <li class="progress-step" id="step-stop_existing" data-step="stop_existing">
+                        <span class="step-icon pending"></span>
+                        <span class="step-content">
+                            <span class="step-label">Stop existing sandbox</span>
+                            <span class="step-detail" id="detail-stop_existing"></span>
+                        </span>
+                    </li>
+                    <li class="progress-step" id="step-pull_sandbox" data-step="pull_sandbox">
+                        <span class="step-icon pending"></span>
+                        <span class="step-content">
+                            <span class="step-label">Pull sandbox image</span>
+                            <span class="step-detail" id="detail-pull_sandbox"></span>
+                            <div class="progress-bar-container" id="bar-pull_sandbox" style="display:none;">
+                                <div class="progress-bar" id="progress-pull_sandbox"></div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="progress-step" id="step-pull_node" data-step="pull_node">
+                        <span class="step-icon pending"></span>
+                        <span class="step-content">
+                            <span class="step-label">Pull sandbox node image</span>
+                            <span class="step-detail" id="detail-pull_node"></span>
+                            <div class="progress-bar-container" id="bar-pull_node" style="display:none;">
+                                <div class="progress-bar" id="progress-pull_node"></div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="progress-step" id="step-start_containers" data-step="start_containers">
+                        <span class="step-icon pending"></span>
+                        <span class="step-content">
+                            <span class="step-label">Start containers</span>
+                            <span class="step-detail" id="detail-start_containers"></span>
+                        </span>
+                    </li>
+                    <li class="progress-step" id="step-health_check" data-step="health_check">
+                        <span class="step-icon pending"></span>
+                        <span class="step-content">
+                            <span class="step-label">Waiting for services</span>
+                            <span class="step-detail" id="detail-health_check"></span>
+                        </span>
+                    </li>
+                    <li class="progress-step" id="step-done" data-step="done">
+                        <span class="step-icon pending"></span>
+                        <span class="step-content">
+                            <span class="step-label">Ready!</span>
+                            <span class="step-detail" id="detail-done"></span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section links-section" id="links-section" style="display:none;">
+            <div class="section-title">Sandbox Running</div>
+            <div id="tutorial-badge" style="display:none; background: #1e3a5f; border: 1px solid #2563eb; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; color: #93c5fd; font-size: 13px;">
+                Tutorial mode — scenario auto-starts with guided UI tour. No controller needed.
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="sandbox-btn" onclick="openSandbox()">Open Sandbox</button>
+                <button class="btn btn-primary" id="controller-btn" onclick="openController()">Open Controller</button>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-secondary" id="reset-btn" onclick="resetSandbox()">Reset Sandbox</button>
+                <button class="btn btn-secondary" id="switch-btn" onclick="showVersionSelect()">Switch Version</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STEPS_ORDER = [
+            'stop_existing', 'pull_sandbox', 'pull_node',
+            'start_containers', 'health_check', 'done'
+        ];
+
+        const TUTORIAL_VERSION_VALUE = '__tutorial__';
+        let currentState = 'idle';
+        let eventSource = null;
+        let scenariosLoaded = false;
+        let isTutorialMode = false;
+        let loadedVersions = [];
+
+        async function loadScenarios() {
+            const select = document.getElementById('scenario-select');
+            try {
+                const resp = await fetch('/manager/api/scenarios');
+                const data = await resp.json();
+
+                select.innerHTML = '<option value="">Select a scenario...</option>';
+
+                if (data.scenarios && data.scenarios.length > 0) {
+                    data.scenarios.forEach(function(s) {
+                        const opt = document.createElement('option');
+                        opt.value = s.name;
+                        opt.textContent = s.display_name;
+                        if (s.description) opt.title = s.description;
+                        select.appendChild(opt);
+                    });
+                } else {
+                    select.innerHTML = '<option value="">No scenarios found</option>';
+                }
+
+                scenariosLoaded = true;
+                updateLaunchButton();
+            } catch (e) {
+                select.innerHTML = '<option value="">Failed to load scenarios</option>';
+                console.error('Failed to load scenarios:', e);
+            }
+        }
+
+        function updateLaunchButton() {
+            const version = document.getElementById('version-select').value;
+            const scenario = document.getElementById('scenario-select').value;
+            document.getElementById('launch-btn').disabled = !version || !scenario;
+        }
+
+        async function loadStatus() {
+            try {
+                const resp = await fetch('/manager/api/status');
+                const data = await resp.json();
+                updateStatusDisplay(data);
+            } catch (e) {
+                console.error('Failed to load status:', e);
+            }
+        }
+
+        async function loadVersions(forceRefresh) {
+            const loading = document.getElementById('version-loading');
+            const controls = document.getElementById('version-controls');
+            loading.style.display = 'block';
+            controls.style.display = 'none';
+
+            try {
+                let url = '/manager/api/versions';
+                if (forceRefresh) url += '?refresh=1';
+                const resp = await fetch(url);
+                const data = await resp.json();
+
+                const select = document.getElementById('version-select');
+                select.innerHTML = '<option value="">Select a version...</option>';
+
+                loadedVersions = data.versions || [];
+
+                if (loadedVersions.length > 0) {
+                    loadedVersions.forEach(function(v) {
+                        const opt = document.createElement('option');
+                        opt.value = v.tag;
+                        opt.textContent = v.tag + (v.is_latest ? ' (latest)' : '');
+                        select.appendChild(opt);
+                    });
+                } else {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'No versions available';
+                    opt.disabled = true;
+                    select.appendChild(opt);
+                }
+
+                var tutorialOpt = document.createElement('option');
+                tutorialOpt.value = TUTORIAL_VERSION_VALUE;
+                tutorialOpt.textContent = 'Tutorial';
+                select.appendChild(tutorialOpt);
+
+                loading.style.display = 'none';
+                controls.style.display = 'block';
+            } catch (e) {
+                loading.innerHTML = 'Failed to load versions. <button class="refresh-btn" onclick="loadVersions(true)">Retry</button>';
+                console.error('Failed to load versions:', e);
+            }
+        }
+
+        function updateStatusDisplay(data) {
+            const sandbox = data.sandbox || {};
+            const launch = data.launch || {};
+            const dot = document.getElementById('status-dot');
+            const label = document.getElementById('status-label');
+            const version = document.getElementById('current-version');
+            const scenario = document.getElementById('current-scenario');
+
+            if (launch.running) {
+                dot.className = 'status-dot launching';
+                label.textContent = 'Launching...';
+                version.textContent = launch.version || '-';
+                scenario.textContent = data.scenario || '-';
+                showProgress();
+                connectSSE();
+                return;
+            }
+
+            if (sandbox.running) {
+                dot.className = 'status-dot running';
+                label.textContent = 'Running';
+                version.textContent = sandbox.version || 'unknown';
+                scenario.textContent = data.scenario || '-';
+                isTutorialMode = data.tutorial_mode || false;
+                showLinks();
+            } else {
+                dot.className = 'status-dot stopped';
+                label.textContent = 'Stopped';
+                version.textContent = '-';
+                scenario.textContent = '-';
+                showVersionSelect();
+            }
+        }
+
+        function showVersionSelect() {
+            document.getElementById('version-section').style.display = 'block';
+            document.getElementById('progress-section').classList.remove('active');
+            document.getElementById('links-section').style.display = 'none';
+            document.getElementById('version-select').disabled = false;
+            document.getElementById('scenario-select').disabled = false;
+            updateLaunchButton();
+            currentState = 'idle';
+        }
+
+        function showProgress() {
+            document.getElementById('version-section').style.display = 'none';
+            document.getElementById('progress-section').classList.add('active');
+            document.getElementById('links-section').style.display = 'none';
+            currentState = 'launching';
+        }
+
+        function showLinks() {
+            document.getElementById('version-section').style.display = 'none';
+            document.getElementById('progress-section').classList.remove('active');
+            document.getElementById('links-section').style.display = 'block';
+            document.getElementById('sandbox-btn').disabled = false;
+            document.getElementById('controller-btn').disabled = false;
+            document.getElementById('controller-btn').style.display = isTutorialMode ? 'none' : '';
+            document.getElementById('tutorial-badge').style.display = isTutorialMode ? 'block' : 'none';
+            var resetBtn = document.getElementById('reset-btn');
+            resetBtn.disabled = false;
+            resetBtn.textContent = 'Reset Sandbox';
+            currentState = 'running';
+        }
+
+        function resetProgressSteps() {
+            STEPS_ORDER.forEach(function(step) {
+                const el = document.getElementById('step-' + step);
+                if (el) {
+                    el.className = 'progress-step';
+                    el.querySelector('.step-icon').className = 'step-icon pending';
+                }
+                const detail = document.getElementById('detail-' + step);
+                if (detail) detail.textContent = '';
+
+                const bar = document.getElementById('bar-' + step);
+                if (bar) bar.style.display = 'none';
+
+                const progress = document.getElementById('progress-' + step);
+                if (progress) progress.style.width = '0%';
+            });
+        }
+
+        function updateProgressStep(state) {
+            const activeStep = state.step;
+            if (!activeStep) return;
+
+            let reachedActive = false;
+
+            STEPS_ORDER.forEach(function(step) {
+                const el = document.getElementById('step-' + step);
+                const icon = el ? el.querySelector('.step-icon') : null;
+                const detail = document.getElementById('detail-' + step);
+
+                if (!el) return;
+
+                if (step === activeStep) {
+                    reachedActive = true;
+
+                    if (state.error && state.done) {
+                        el.className = 'progress-step error';
+                        icon.className = 'step-icon error';
+                        if (detail) detail.textContent = state.error;
+                    } else if (step === 'done' && state.success) {
+                        el.className = 'progress-step done';
+                        icon.className = 'step-icon done';
+                        if (detail) detail.textContent = '';
+                    } else {
+                        el.className = 'progress-step active';
+                        icon.className = 'step-icon active';
+                        if (detail) detail.textContent = state.detail || '';
+                    }
+
+                    if (step === 'pull_sandbox' || step === 'pull_node') {
+                        const bar = document.getElementById('bar-' + step);
+                        const progress = document.getElementById('progress-' + step);
+                        if (state.progress > 0) {
+                            if (bar) bar.style.display = 'block';
+                            if (progress) progress.style.width = state.progress + '%';
+                            if (detail) detail.style.display = '';
+                        } else {
+                            if (bar) bar.style.display = 'none';
+                            if (detail && state.detail && state.detail.startsWith('0/')) detail.style.display = 'none';
+                        }
+                    }
+                } else if (!reachedActive) {
+                    if (step === 'stop_existing' && activeStep !== 'stop_existing') {
+                        const sandboxWasRunning = el.classList.contains('active') || el.classList.contains('done');
+                        if (sandboxWasRunning || el.classList.contains('done')) {
+                            el.className = 'progress-step done';
+                            icon.className = 'step-icon done';
+                        } else {
+                            el.className = 'progress-step done';
+                            icon.className = 'step-icon done';
+                        }
+                    } else {
+                        el.className = 'progress-step done';
+                        icon.className = 'step-icon done';
+                    }
+
+                    const pbar = document.getElementById('bar-' + step);
+                    const pprogress = document.getElementById('progress-' + step);
+                    if (pbar) pbar.style.display = 'none';
+                } else {
+                    el.className = 'progress-step';
+                    icon.className = 'step-icon pending';
+                }
+            });
+        }
+
+        async function launchSandbox() {
+            const versionSelect = document.getElementById('version-select');
+            const scenarioSelect = document.getElementById('scenario-select');
+            const selectedVersion = versionSelect.value;
+            const scenario = scenarioSelect.value;
+
+            if (!selectedVersion) {
+                showError('Please select a version');
+                return;
+            }
+            if (!scenario) {
+                showError('Please select a scenario');
+                return;
+            }
+
+            var tutorialMode = selectedVersion === TUTORIAL_VERSION_VALUE;
+            var actualVersion = selectedVersion;
+            if (tutorialMode) {
+                var latestEntry = loadedVersions.find(function(v) { return v.is_latest; });
+                actualVersion = latestEntry ? latestEntry.tag : (loadedVersions.length > 0 ? loadedVersions[0].tag : 'latest');
+            }
+
+            hideError();
+            resetProgressSteps();
+            showProgress();
+
+            const launchBtn = document.getElementById('launch-btn');
+            launchBtn.disabled = true;
+            versionSelect.disabled = true;
+            scenarioSelect.disabled = true;
+
+            const dot = document.getElementById('status-dot');
+            const label = document.getElementById('status-label');
+            dot.className = 'status-dot launching';
+            label.textContent = 'Launching...';
+            document.getElementById('current-version').textContent = tutorialMode ? 'Tutorial (' + actualVersion + ')' : actualVersion;
+            document.getElementById('current-scenario').textContent = scenario;
+
+            isTutorialMode = tutorialMode;
+
+            try {
+                const resp = await fetch('/manager/api/launch', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({version: actualVersion, scenario: scenario, tutorial_mode: tutorialMode})
+                });
+                const data = await resp.json();
+
+                if (!data.success) {
+                    showError(data.error || 'Launch failed');
+                    showVersionSelect();
+                    return;
+                }
+
+                connectSSE();
+            } catch (e) {
+                showError('Failed to start launch: ' + e.message);
+                showVersionSelect();
+            }
+        }
+
+        function connectSSE() {
+            if (eventSource) {
+                eventSource.close();
+            }
+
+            eventSource = new EventSource('/manager/api/launch/progress');
+
+            eventSource.addEventListener('progress', function(e) {
+                const state = JSON.parse(e.data);
+                updateProgressStep(state);
+            });
+
+            eventSource.addEventListener('done', function(e) {
+                const result = JSON.parse(e.data);
+                eventSource.close();
+                eventSource = null;
+
+                if (result.success) {
+                    setTimeout(function() {
+                        loadStatus();
+                    }, 1000);
+                } else {
+                    showError(result.error || 'Launch failed');
+                    setTimeout(function() {
+                        showVersionSelect();
+                    }, 3000);
+                }
+            });
+
+            eventSource.onerror = function() {
+                eventSource.close();
+                eventSource = null;
+                setTimeout(loadStatus, 2000);
+            };
+        }
+
+        async function stopSandbox() {
+            const stopBtn = document.getElementById('stop-btn');
+            stopBtn.disabled = true;
+            stopBtn.textContent = 'Stopping...';
+
+            try {
+                const resp = await fetch('/manager/api/stop', {method: 'POST'});
+                const data = await resp.json();
+
+                if (data.success) {
+                    showVersionSelect();
+                    document.getElementById('status-dot').className = 'status-dot stopped';
+                    document.getElementById('status-label').textContent = 'Stopped';
+                    document.getElementById('current-version').textContent = '-';
+                } else {
+                    showError(data.error || 'Stop failed');
+                }
+            } catch (e) {
+                showError('Failed to stop: ' + e.message);
+            } finally {
+                stopBtn.disabled = false;
+                stopBtn.textContent = 'Stop Sandbox';
+            }
+        }
+
+        async function resetSandbox() {
+            var resetBtn = document.getElementById('reset-btn');
+            resetBtn.disabled = true;
+            resetBtn.textContent = 'Resetting...';
+
+            hideError();
+            resetProgressSteps();
+            showProgress();
+
+            var dot = document.getElementById('status-dot');
+            var label = document.getElementById('status-label');
+            dot.className = 'status-dot launching';
+            label.textContent = 'Resetting...';
+
+            try {
+                var resp = await fetch('/manager/api/reset', {method: 'POST'});
+                var data = await resp.json();
+
+                if (!data.success) {
+                    showError(data.error || 'Reset failed');
+                    showLinks();
+                    return;
+                }
+
+                connectSSE();
+            } catch (e) {
+                showError('Failed to reset: ' + e.message);
+                showLinks();
+            }
+        }
+
+        function openSandbox() {
+            window.open('/', '_blank');
+            document.getElementById('sandbox-btn').disabled = true;
+            if (!isTutorialMode) {
+                openController();
+            }
+        }
+
+        function openController() {
+            window.open(
+                '/controller',
+                'sandbox-controller',
+                'popup,width=420,height=700,left=50,top=50'
+            );
+        }
+
+        function showError(msg) {
+            const banner = document.getElementById('error-banner');
+            banner.textContent = msg;
+            banner.classList.add('visible');
+        }
+
+        function hideError() {
+            document.getElementById('error-banner').classList.remove('visible');
+        }
+
+        document.getElementById('version-select').addEventListener('change', updateLaunchButton);
+        document.getElementById('scenario-select').addEventListener('change', updateLaunchButton);
+
+        loadStatus();
+        loadVersions(false);
+        loadScenarios();
+    </script>
+</body>
+</html>

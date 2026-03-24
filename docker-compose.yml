@@ -1,0 +1,17 @@
+name: eaglewatch
+
+services:
+  eaglewatch:
+    build:
+      context: .
+      dockerfile: Dockerfile.eaglewatch
+    image: ${EAGLEWATCH_IMAGE:-eaglewatch:latest}
+    container_name: eaglewatch
+    ports:
+      - "${EAGLEWATCH_FE_PORT:-3001}:3001"
+      - "${EAGLEWATCH_BE_PORT:-8765}:8765"
+    environment:
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: "6379"
+      REDIS_BIND_ADDRESS: 127.0.0.1
+    restart: unless-stopped
